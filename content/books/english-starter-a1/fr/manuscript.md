@@ -53,7 +53,7 @@ B : Nice to meet you, too.
 
 # Unité 2 — Informations personnelles
 ### Vocabulaire utile
-prénom · nom de famille · âge · pays · ville · numéro de téléphone · adresse e-mail · étudiant(e) · professeur
+first name — prénom · surname — nom de famille · age — âge · country — pays · city — ville · phone number — numéro de téléphone · email — adresse e-mail · student — étudiant(e) · teacher — professeur
 
 ### Grammaire : questions avec *be*
 - What is your name? — My name is Omar.
@@ -70,7 +70,7 @@ Complétez les questions :
 
 # Unité 3 — Objets du quotidien : *this* et *that*
 ### Vocabulaire
-book · pen · notebook · phone · bag · table · chair · key · door · window
+book — livre · pen — stylo · notebook — cahier · phone — téléphone · bag — sac · table — table · chair — chaise · key — clé · door — porte · window — fenêtre
 
 ### Grammaire : *a / an* et *this / that*
 Utilisez **a** devant un son consonne : a book, a pen.
@@ -90,7 +90,7 @@ Choisissez *a* ou *an* :
 
 # Unité 4 — Famille et personnes
 ### Vocabulaire
-mother · father · sister · brother · parents · friend · family · child · children
+mother — mère · father — père · sister — sœur · brother — frère · parents — parents · friend — ami(e) · family — famille · child — enfant · children — enfants
 
 ### Grammaire : adjectifs possessifs et verbe *have*
 my, your, his, her, our, their
@@ -108,7 +108,7 @@ my, your, his, her, our, their
 
 # Unité 5 — Les activités quotidiennes
 ### Vocabulaire
-wake up · get dressed · have breakfast · go to school · study · work · go home · sleep
+wake up — se réveiller · get dressed — s'habiller · have breakfast — prendre le petit-déjeuner · go to school — aller à l'école · study — étudier · work — travailler · go home — rentrer à la maison · sleep — dormir
 
 ### Grammaire : présent simple
 Utilisez la base verbale avec I/you/we/they :
@@ -131,7 +131,7 @@ Négation : I don't work. He doesn't work.
 
 # Unité 6 — Nourriture et boissons
 ### Vocabulaire
-bread · water · milk · tea · coffee · rice · chicken · apple · banana · vegetables
+bread — pain · water — eau · milk — lait · tea — thé · coffee — café · rice — riz · chicken — poulet · apple — pomme · banana — banane · vegetables — légumes
 
 ### Expressions utiles
 - I'd like some water, please. — Je voudrais de l'eau, s'il vous plaît.
@@ -154,7 +154,7 @@ Utilisez **any** dans de nombreuses questions et phrases négatives : Do you hav
 
 # Unité 7 — Lieux et directions
 ### Vocabulaire
-school · hospital · station · market · bank · street · left · right · straight ahead · near
+school — école · hospital — hôpital · station — gare · market — marché · bank — banque · street — rue · left — gauche · right — droite · straight ahead — tout droit · near — près
 
 ### Expressions utiles
 - Where is the bank? — Où se trouve la banque ?
