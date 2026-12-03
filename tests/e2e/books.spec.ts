@@ -2,17 +2,18 @@ import { expect, test } from '@playwright/test';
 
 const libraryPath = '/edubooks/books/';
 
-test('book library lists six free PDF language editions', async ({ page }) => {
+test('book library lists nine free PDF language editions', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(libraryPath);
   await expect(page.getByRole('heading', { name: 'Explore the library' })).toBeVisible();
-  await expect(page.locator('.book-card')).toHaveCount(6);
-  await expect(page.locator('.free-access-label')).toHaveCount(6);
+  await expect(page.locator('.book-card')).toHaveCount(9);
+  await expect(page.locator('.free-access-label')).toHaveCount(9);
   await expect(page.locator('.category-count, .results-total')).toHaveCount(0);
-  await expect(page.locator('.edition-pill')).toHaveCount(6);
+  await expect(page.locator('.edition-pill')).toHaveCount(9);
   await expect(page.getByRole('link', { name: /download pdf/i })).toHaveCount(0);
   await expect(page.getByText(/Language Foundations/i)).toHaveCount(3);
   await expect(page.getByText(/Essential Vocabulary/i)).toHaveCount(3);
+  await expect(page.getByText(/English Starter A1/i)).toHaveCount(3);
 });
 
 test('library search and category controls remain usable with published editions', async ({ page }) => {
@@ -24,7 +25,7 @@ test('library search and category controls remain usable with published editions
   await expect(page.locator('.empty-state')).toHaveCount(0);
   await search.fill('');
   await expect(page.locator('#no-results')).toBeHidden();
-  await expect(page.locator('.book-card')).toHaveCount(6);
+  await expect(page.locator('.book-card')).toHaveCount(9);
 });
 
 test('published edition opens the complete PDF in the browser reader', async ({ page }) => {
@@ -89,9 +90,9 @@ test('generated sitemap contains public routes and all published editions but no
   expect(xml).toContain('https://gpldroid.github.io/edubooks/faq/');
   for (const slug of [
     'language-foundations-en', 'language-foundations-fr', 'language-foundations-es',
-    'essential-vocabulary-en', 'essential-vocabulary-fr', 'essential-vocabulary-es'
+    'essential-vocabulary-en', 'essential-vocabulary-fr', 'essential-vocabulary-es',
+    'english-starter-a1-en', 'english-starter-a1-fr', 'english-starter-a1-es'
   ]) expect(xml).toContain(`/books/${slug}/`);
-  expect(xml).not.toContain('english-starter-a1');
 });
 
 test('FAQ internal links resolve to existing public pages', async ({ page }) => {
