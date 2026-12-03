@@ -102,12 +102,12 @@ test('inner-page typography refinements explicitly exclude the homepage', () => 
   assert.ok(!css.includes('body.home-page'));
 });
 
-test('six free language editions are explicitly published with bounded PDF samples', () => {
+test('nine free language editions are explicitly published with bounded PDF samples', () => {
   const catalog = read('src/data/catalog.ts');
   assert.ok(catalog.includes("...editions(foundationsBase, 'language-foundations')"));
   assert.ok(catalog.includes("...editions(vocabularyBase, 'essential-vocabulary')"));
   assert.ok(catalog.includes("(['en', 'fr', 'es'] as const)"));
-  assert.equal((catalog.match(/status: 'published',/g) ?? []).length, 2);
+  assert.equal((catalog.match(/status: 'published',/g) ?? []).length, 3);
   assert.ok(catalog.includes('previewPdf:'));
   assert.ok(catalog.includes('sample.pdf'));
   assert.ok(catalog.includes('downloadPdf:'));
