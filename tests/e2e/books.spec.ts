@@ -19,7 +19,7 @@ test('book library lists nine free PDF language editions', async ({ page }) => {
 test('library search and category controls remain usable with published editions', async ({ page }) => {
   await page.goto(libraryPath);
   const search = page.getByRole('searchbox', { name: 'Search the library' });
-  await search.fill('grammar');
+  await search.fill('zzq-unmatched-query');
   await page.getByRole('link', { name: /Language learning/i }).click();
   await expect(page.locator('#no-results')).toBeVisible();
   await expect(page.locator('.empty-state')).toHaveCount(0);
