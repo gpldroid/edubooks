@@ -3,18 +3,30 @@ set -euo pipefail
 
 mkdir -p dist public/books public/previews dist/release-reports
 
-for BOOK in 01 02; do
-  if [ "$BOOK" = "01" ]; then
-    SLUG="language-foundations"
-    TITLE="Language Foundations"
-    LAST_UNIT=10
-    MIN_PAGES=8
-  else
-    SLUG="essential-vocabulary"
-    TITLE="Essential Vocabulary"
-    LAST_UNIT=12
-    MIN_PAGES=12
-  fi
+for BOOK in 01 02 03; do
+  case "$BOOK" in
+    01)
+      SLUG="language-foundations"
+      TITLE="Language Foundations"
+      SOURCE_DIR="01-language-foundations"
+      LAST_UNIT=10
+      MIN_PAGES=8
+      ;;
+    02)
+      SLUG="essential-vocabulary"
+      TITLE="Essential Vocabulary"
+      SOURCE_DIR="02-essential-vocabulary"
+      LAST_UNIT=12
+      MIN_PAGES=12
+      ;;
+    03)
+      SLUG="english-starter-a1"
+      TITLE="English Starter A1"
+      SOURCE_DIR="english-starter-a1"
+      LAST_UNIT=8
+      MIN_PAGES=8
+      ;;
+  esac
 
   for LANG_CODE in en fr es; do
     case "$LANG_CODE" in
@@ -23,7 +35,7 @@ for BOOK in 01 02; do
       es) LANG_TAG="es-ES"; LABEL="Spanish"; UNIT_LABEL="Unidad";;
     esac
 
-    SOURCE="content/books/$BOOK-$SLUG/$LANG_CODE/manuscript.md"
+    SOURCE="content/books/$SOURCE_DIR/$LANG_CODE/manuscript.md"
     OUTDIR="$RUNNER_TEMP/edubooks/$BOOK/$LANG_CODE"
     mkdir -p "$OUTDIR"
     test -s "$SOURCE"
