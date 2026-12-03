@@ -58,6 +58,8 @@ test('published edition opens the complete PDF in the browser reader', async ({ 
 
 test('French PDF reader shows its explanation below the embedded reader and removes the old link', async ({ page }) => {
   await page.goto('/edubooks/books/english-starter-a1-fr/');
+  await page.locator('[data-lang-toggle]').click();
+  await page.locator('[data-set-lang="fr"]').click();
   const reader = page.locator('.online-pdf-reader');
   const copy = page.locator('.reader-summary');
   await expect(reader.locator('strong')).toHaveText('Lecteur PDF en ligne');
