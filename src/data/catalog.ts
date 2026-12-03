@@ -32,6 +32,8 @@ export type Book = {
   author?: string;
   pages?: number;
   level?: string;
+  levelFr?: string;
+  levelEs?: string;
   subjects?: string[];
   toc: BookTocItem[];
   previewPdf?: string;
@@ -141,6 +143,8 @@ const starterA1Base: Omit<Book, 'slug' | 'language' | 'cover' | 'coverAlt'> = {
   status: 'published',
   author: 'EduBooks',
   level: 'Pre-A1–A1 learning target; not a certification',
+  levelFr: 'Objectif pédagogique pré-A1–A1 ; ne constitue pas une certification.',
+  levelEs: 'Objetivo de aprendizaje pre-A1–A1; no constituye una certificación.',
   subjects: ['English for beginners', 'A1', 'Grammar', 'Everyday communication', 'Self-study'],
   toc: starterA1Toc
 };
