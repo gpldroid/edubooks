@@ -12,6 +12,10 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      GITHUB_PAGES: 'true'
+      ASTRO_SITE: 'https://gpldroid.github.io'
+      ASTRO_BASE_PATH: '/edubooks'
     steps:
       - name: Checkout
         uses: actions/checkout@v6
