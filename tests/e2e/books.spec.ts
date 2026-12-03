@@ -47,7 +47,10 @@ test('published edition opens the complete PDF in the browser reader', async ({ 
   await expect(page.getByRole('link', { name: 'Read book online' })).toHaveCount(0);
   const readerCopy = page.locator('.reader-summary');
   await expect(readerCopy).toContainText('The overview and table of contents remain available on this page.');
-  expect(await reader.evaluate((element, copy) => Boolean(element.compareDocumentPosition(copy as Element) & Node.DOCUMENT_POSITION_FOLLOWING), await readerCopy.elementHandle())).toBe(true);
+  expect(await reader.evaluate((element) => {
+    const copy = element.parentElement?.querySelector('.reader-summary');
+    return Boolean(copy && (element.compareDocumentPosition(copy) & Node.DOCUMENT_POSITION_FOLLOWING));
+  })).toBe(true);
   await expect(page.getByRole('link', { name: 'Download PDF' })).toHaveAttribute('href', /books\/language-foundations-en\/download\/$/);
   await expect(page.locator('.pdf-preview-dialog, [data-pdf-frame]')).toHaveCount(0);
   await expect(page.locator('.related-editions a')).toHaveCount(2);
