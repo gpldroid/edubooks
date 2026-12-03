@@ -19,7 +19,7 @@ EduBooks is a free digital library of practical educational books and PDF workbo
 | Language Foundations | [Book page](https://gpldroid.github.io/edubooks/books/language-foundations-en/) | [Book page](https://gpldroid.github.io/edubooks/books/language-foundations-fr/) | [Book page](https://gpldroid.github.io/edubooks/books/language-foundations-es/) |
 | Essential Vocabulary | [Book page](https://gpldroid.github.io/edubooks/books/essential-vocabulary-en/) | [Book page](https://gpldroid.github.io/edubooks/books/essential-vocabulary-fr/) | [Book page](https://gpldroid.github.io/edubooks/books/essential-vocabulary-es/) |
 
-Each edition has its own book page, five-page PDF sample and complete downloadable PDF. All six editions are listed in the public library.
+Each edition has its own book page, five-page PDF sample and complete downloadable PDF. All nine editions across three books are listed in the public library.
 
 ## Reader experience
 
@@ -35,7 +35,7 @@ No account, subscription, checkout or payment is required. EduBooks does not dis
 
 ## Editorial and accessibility information
 
-The six PDFs are generated from the repository's authoritative English, French and Spanish manuscripts. Automated production checks cover PDF output, embedded fonts, extractable text, document structure and file checksums.
+The nine PDFs are generated from the repository's authoritative English, French and Spanish manuscripts. Automated production checks cover PDF output, embedded fonts, extractable text, document structure and file checksums.
 
 Human editorial review and accessibility assessment are handled separately. Technical PDF tagging is not, by itself, evidence of PDF/UA conformance or screen-reader usability. No human review or accessibility certification is claimed unless it is explicitly recorded by the publisher.
 
@@ -63,7 +63,7 @@ Explicit `ASTRO_SITE` and `ASTRO_BASE_PATH` values take precedence over automati
 
 ## Repository overview
 
-- `content/books/` — source manuscripts for the six language editions
+- `content/books/` — source manuscripts for all nine language editions
 - `public/covers/` — public book-cover artwork
 - `public/previews/` — generated sample PDFs
 - `public/books/` — generated complete PDFs
