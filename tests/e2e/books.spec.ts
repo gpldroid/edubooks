@@ -56,6 +56,20 @@ test('published edition opens the complete PDF in the browser reader', async ({ 
   await expect(page.locator('.related-editions a')).toHaveCount(2);
 });
 
+test('French PDF reader shows its explanation below the embedded reader and removes the old link', async ({ page }) => {
+  await page.goto('/edubooks/books/english-starter-a1-fr/');
+  const reader = page.locator('.online-pdf-reader');
+  const copy = page.locator('.reader-summary');
+  await expect(reader.locator('strong')).toHaveText('Lecteur PDF en ligne');
+  await expect(reader.getByRole('link', { name: 'Lire' })).toHaveAttribute('href', '/edubooks/books/english-starter-a1-fr.pdf');
+  await expect(copy).toHaveText('Lisez le livre publié complet dans le lecteur PDF intégré à votre navigateur. La présentation et le sommaire restent disponibles sur cette page.');
+  expect(await reader.evaluate((element) => {
+    const summary = element.parentElement?.querySelector('.reader-summary');
+    return Boolean(summary && (element.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING));
+  })).toBe(true);
+  await expect(page.getByRole('link', { name: 'Lire le livre en ligne' })).toHaveCount(0);
+});
+
 test('English Starter A1 has three localized published editions', async ({ page }) => {
   for (const language of ['en', 'fr', 'es']) {
     await page.goto('/edubooks/books/english-starter-a1-' + language + '/');
