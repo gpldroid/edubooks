@@ -118,9 +118,37 @@ const vocabularyBase: Omit<Book, 'slug' | 'language' | 'cover' | 'coverAlt'> = {
   toc: vocabularyToc
 };
 
+const starterA1Toc: BookTocItem[] = [
+  { titleEn: 'Hello!', titleFr: 'Bonjour !', titleEs: '¡Hola!' },
+  { titleEn: 'Personal Information', titleFr: 'Informations personnelles', titleEs: 'Información personal' },
+  { titleEn: 'Everyday Objects', titleFr: 'Objets du quotidien', titleEs: 'Objetos cotidianos' },
+  { titleEn: 'Family and People', titleFr: 'Famille et personnes', titleEs: 'Familia y personas' },
+  { titleEn: 'Daily Routines', titleFr: 'Activités quotidiennes', titleEs: 'Rutinas diarias' },
+  { titleEn: 'Food and Drinks', titleFr: 'Nourriture et boissons', titleEs: 'Comida y bebidas' },
+  { titleEn: 'Places and Directions', titleFr: 'Lieux et directions', titleEs: 'Lugares y direcciones' },
+  { titleEn: 'Abilities, Time and Plans', titleFr: 'Capacités, heure et projets', titleEs: 'Habilidades, hora y planes' }
+];
+
+const starterA1Base: Omit<Book, 'slug' | 'language' | 'cover' | 'coverAlt'> = {
+  title: 'English Starter A1',
+  titleFr: 'Premiers pas en anglais A1',
+  titleEs: 'Inglés inicial A1',
+  description: 'A practical eight-unit English workbook for beginners, covering introductions, personal information, everyday objects, family, routines, food, directions, time and simple plans. Includes practice, a review test and answer key.',
+  descriptionFr: 'Un cahier pratique d’anglais en huit unités pour débutants : présentations, informations personnelles, objets du quotidien, famille, routines, alimentation, directions, heure et projets simples. Avec exercices, test de révision et corrigé.',
+  descriptionEs: 'Un cuaderno práctico de inglés en ocho unidades para principiantes: presentaciones, información personal, objetos cotidianos, familia, rutinas, comida, direcciones, hora y planes sencillos. Incluye actividades, prueba de repaso y soluciones.',
+  category: 'language-learning',
+  format: 'PDF',
+  status: 'published',
+  author: 'EduBooks',
+  level: 'Pre-A1–A1 learning target; not a certification',
+  subjects: ['English for beginners', 'A1', 'Grammar', 'Everyday communication', 'Self-study'],
+  toc: starterA1Toc
+};
+
 export const books: Book[] = [
   ...editions(foundationsBase, 'language-foundations'),
-  ...editions(vocabularyBase, 'essential-vocabulary')
+  ...editions(vocabularyBase, 'essential-vocabulary'),
+  ...editions(starterA1Base, 'english-starter-a1')
 ];
 
 export function validateBookCatalog(catalog: readonly Book[]): string[] {
