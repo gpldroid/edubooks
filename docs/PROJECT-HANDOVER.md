@@ -18,7 +18,7 @@ The supported website and publication languages are English, French and Spanish.
 | Language Foundations | 10 units | 10 units | 10 units |
 | Essential Vocabulary | 12 units | 12 units | 12 units |
 
-All six editions are registered in `src/data/catalog.ts`. Each has a public cover, a five-page sample PDF, a complete PDF and a detail page with language switching.
+All nine editions across three titles are registered in `src/data/catalog.ts`. Each has a public cover, a five-page sample PDF, a complete PDF and a detail page with language switching.
 
 - [Language Foundations — EN](https://gpldroid.github.io/edubooks/books/language-foundations-en/)
 - [Language Foundations — FR](https://gpldroid.github.io/edubooks/books/language-foundations-fr/)
@@ -31,7 +31,7 @@ All six editions are registered in `src/data/catalog.ts`. Each has a public cove
 
 - Astro 5 static website deployed through GitHub Pages.
 - Project-site base path: `/edubooks`.
-- The GitHub Actions production workflow builds the six PDFs from the authoritative Markdown manuscripts, creates separate five-page samples, runs technical PDF checks and stages the generated assets for the Pages site.
+- The GitHub Actions production workflow builds all nine PDFs from the authoritative Markdown manuscripts, creates separate five-page samples, runs technical PDF checks and stages the generated assets for the Pages site.
 - The catalogue validates required metadata and public PDF paths.
 - Book detail pages include an on-demand, browser-native PDF preview dialog, a separate full-book download action, a table of contents and links to the other language editions.
 - The preview dialog is implemented in `src/components/books/BookPreview.astro` with native HTML `<dialog>`; its iframe source is assigned on user activation and cleared on close. It does not add a PDF.js runtime dependency.
@@ -43,7 +43,7 @@ The regression tests assert that the sample is not loaded on initial page render
 
 ## Editorial and accessibility status
 
-The six editions are available as free website publications. Their manuscript front matter now states that publication status accurately. This does not mean that the publisher's human editorial, language, pedagogical or accessibility reviews are complete.
+The nine editions across Language Foundations, Essential Vocabulary and English Starter A1 are available as free website publications. Their manuscript front matter now states that publication status accurately. This does not mean that the publisher's human editorial, language, pedagogical or accessibility reviews are complete.
 
 Automated production checks are not human editorial approval. The PDFs include tagged-PDF metadata, but that alone does not establish PDF/UA conformance, correct semantic reading order or screen-reader usability.
 
