@@ -8,14 +8,14 @@
 - [x] Language Foundations — EN / FR / ES.
 - [x] Essential Vocabulary — EN / FR / ES.
 - [x] Generate a complete PDF and a separate five-page sample for every edition.
-- [x] Publish the six editions in the Astro catalogue.
+- [x] Publish all nine editions in the Astro catalogue, including English Starter A1 in EN / FR / ES.
 - [x] Provide edition-specific detail pages and language-switch links.
 - [x] Provide same-page PDF sample dialogs; load the sample only after activation and unload it on close.
 - [x] Keep complete-PDF downloads separate from sample previews.
 - [x] Provide fallback links to open or download the sample when embedded PDF rendering is unavailable.
 - [x] Remove sales, checkout and external-store flows from the public product experience.
 - [x] Update the homepage, library copy, README and project documentation to describe the free PDF experience.
-- [x] Align all six authoritative manuscript publication notices with the live free website distribution model. These notices explicitly distinguish publication availability from human review or accessibility certification.
+- [x] Align all nine authoritative manuscript publication notices with the live free website distribution model. These notices explicitly distinguish publication availability from human review or accessibility certification.
 
 ## Website quality and discoverability
 
@@ -38,7 +38,7 @@
 
 ## Publisher-led human review
 
-- [ ] Complete human editorial and language review for each of the six editions.
+- [ ] Complete human editorial and language review for each of the nine editions.
 - [ ] Record the reviewer, date, scope and findings for every edition.
 - [ ] Complete the publisher's accessibility assessment for each PDF and the reading experience.
 - [ ] Record the actual accessibility scope and findings; do not claim PDF/UA or screen-reader conformance without evidence.
@@ -56,6 +56,6 @@
 ## Ongoing maintenance
 
 - [ ] Keep source manuscripts, catalogue metadata, cover assets, sample PDFs and full PDFs synchronized.
-- [ ] Verify the live website and all six PDF downloads after each release.
+- [ ] Verify the live website and all nine PDF downloads after each release.
 - [ ] Preserve the free website-only model; do not restore Gumroad, PayPal or paid distribution.
 - [ ] Preserve the English, French and Spanish language scope unless the publisher changes it.
