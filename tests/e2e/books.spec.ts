@@ -45,6 +45,20 @@ test('published edition opens the complete PDF in the browser reader', async ({ 
   await expect(page.locator('.related-editions a')).toHaveCount(2);
 });
 
+test('English Starter A1 has three localized published editions', async ({ page }) => {
+  for (const [language, title] of [
+    ['en', 'English Starter A1'],
+    ['fr', 'Premiers pas en anglais A1'],
+    ['es', 'Inglés inicial A1']
+  ]) {
+    await page.goto(`/edubooks/books/english-starter-a1-${language}/`);
+    await expect(page.getByRole('heading', { name: title })).toBeVisible();
+    await expect(page.locator('.edition-switch a')).toHaveCount(3);
+    await expect(page.locator('.toc-section')).toContainText(language === 'en' ? 'Hello!' : language === 'fr' ? 'Bonjour' : '¡Hola!');
+    await expect(page.locator('meta[name="robots"]')).not.toHaveAttribute('content', /noindex/);
+  }
+});
+
 test('book library contains no purchase, checkout or Gumroad links', async ({ page }) => {
   await page.goto(libraryPath);
   await expect(page.locator('a[href*="gumroad"], a[href*="paypal"]')).toHaveCount(0);
@@ -63,9 +77,9 @@ test('book library does not overflow on compact and desktop viewports', async ({
   }
 });
 
-test('homepage links directly to all six language editions without decorative card numbering', async ({ page }) => {
+test('homepage links directly to all nine language editions without decorative card numbering', async ({ page }) => {
   await page.goto('/edubooks/');
-  await expect(page.locator('.home-edition-links a')).toHaveCount(6);
+  await expect(page.locator('.home-edition-links a')).toHaveCount(9);
   await expect(page.locator('.publication-index, .practice-number')).toHaveCount(0);
   await expect(page.locator('.hero a.button-3d')).toHaveAttribute('href', '/edubooks/books/');
 });
