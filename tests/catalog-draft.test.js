@@ -4,18 +4,18 @@ import { existsSync, readFileSync } from 'node:fs';
 
 const read = (path) => readFileSync(path, 'utf8');
 
-test('catalogue exposes six free editions in EN, FR and ES', () => {
+test('catalogue exposes nine free editions across three books in EN, FR and ES', () => {
   const catalog = read('src/data/catalog.ts');
   assert.ok(catalog.includes("editions(foundationsBase, 'language-foundations')"));
   assert.ok(catalog.includes("editions(vocabularyBase, 'essential-vocabulary')"));
   assert.ok(catalog.includes("(['en', 'fr', 'es'] as const)"));
-  assert.equal((catalog.match(/status: 'published',/g) ?? []).length, 2);
+  assert.equal((catalog.match(/status: 'published',/g) ?? []).length, 3);
   assert.ok(catalog.includes("previewPdf: `/previews/${bookSlug}-${language}-sample.pdf`"));
   assert.ok(catalog.includes("downloadPdf: `/books/${bookSlug}-${language}.pdf`"));
 });
 
 test('every published edition has a localized free-PDF cover asset', () => {
-  for (const title of ['language-foundations', 'essential-vocabulary']) {
+  for (const title of ['language-foundations', 'essential-vocabulary', 'english-starter-a1']) {
     for (const language of ['en', 'fr', 'es']) {
       const path = `public/covers/${title}-${language}.svg`;
       assert.ok(existsSync(path), `Missing cover: ${path}`);
