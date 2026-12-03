@@ -1,6 +1,6 @@
 # Book library and on-demand PDF preview
 
-The EduBooks library is a static Astro catalogue containing six free language editions. Each published book has a dedicated page with a description, cover, edition selector, table of contents, an on-demand PDF sample dialog and a separate complete-PDF download action.
+The EduBooks library is a static Astro catalogue containing nine free language editions. Each published book has a dedicated page with a description, cover, edition selector, table of contents, an on-demand PDF sample dialog and a separate complete-PDF download action.
 
 ## Current collection
 

@@ -1,7 +1,7 @@
 # English Starter A1 — Editorial review record
 
-**Status:** Internal editorial preparation complete; external approval pending  
-**Decision:** Review candidate only. Do not publish or sell.  
+**Website status:** Published as a free, non-commercial learning resource in EN / FR / ES.  
+**Distribution:** Free website access only; no sale or paid distribution is configured.  
 **Source:** \`content/books/english-starter-a1/manuscript.md\`  
 **Audience:** Arabic-speaking adults and older teens at beginner level  
 **Target:** pre-A1 to A1 as an editorial target, not a certified CEFR claim
@@ -51,4 +51,4 @@ The PDF build is a review artifact. It is not copied to the public website and d
 
 ## Release decision
 
-**NOT APPROVED FOR PUBLICATION.** This pass is an editorial preparation and issue-identification pass, not a substitute for independent professional language, Arabic, pedagogical or rights review.
+**Website publication:** The three language editions are published as free learning resources. The A1 label remains a learning target, not a CEFR certification. The findings above remain quality-improvement recommendations; this technical publication does not claim independent professional proofreading, pedagogical validation or accessibility certification.
