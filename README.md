@@ -18,6 +18,7 @@ EduBooks is a free digital library of practical educational books and PDF workbo
 |---|---|---|---|
 | Language Foundations | [Book page](https://gpldroid.github.io/edubooks/books/language-foundations-en/) | [Book page](https://gpldroid.github.io/edubooks/books/language-foundations-fr/) | [Book page](https://gpldroid.github.io/edubooks/books/language-foundations-es/) |
 | Essential Vocabulary | [Book page](https://gpldroid.github.io/edubooks/books/essential-vocabulary-en/) | [Book page](https://gpldroid.github.io/edubooks/books/essential-vocabulary-fr/) | [Book page](https://gpldroid.github.io/edubooks/books/essential-vocabulary-es/) |
+| English Starter A1 | [Book page](https://gpldroid.github.io/edubooks/books/english-starter-a1-en/) | [Book page](https://gpldroid.github.io/edubooks/books/english-starter-a1-fr/) | [Book page](https://gpldroid.github.io/edubooks/books/english-starter-a1-es/) |
 
 Each edition has its own book page, five-page PDF sample and complete downloadable PDF. All nine editions across three books are listed in the public library.
 
