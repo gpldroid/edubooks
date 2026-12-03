@@ -20,8 +20,9 @@ const embeddedUrl = url + '#toolbar=1&navpanes=0&view=FitH';
     </a>
   </header>
   <div class="reader-frame">
-    <iframe src={embeddedUrl} title="PDF book reader" loading="lazy"></iframe>
-    <p class="reader-fallback" data-en="Your browser cannot display this PDF inline. Use the Read button above to open it." data-fr="Votre navigateur ne peut pas afficher ce PDF ici. Utilisez le bouton Lire ci-dessus pour l’ouvrir." data-es="Tu navegador no puede mostrar este PDF aquí. Usa el botón Leer de arriba para abrirlo.">Your browser cannot display this PDF inline. Use the Read button above to open it.</p>
+    <iframe src={embeddedUrl} title="PDF book reader" loading="lazy">
+      <p data-en="Your browser cannot display this PDF inline. Use the Read button above to open it." data-fr="Votre navigateur ne peut pas afficher ce PDF ici. Utilisez le bouton Lire ci-dessus pour l’ouvrir." data-es="Tu navegador no puede mostrar este PDF aquí. Usa el botón Leer de arriba para abrirlo.">Your browser cannot display this PDF inline. Use the Read button above to open it.</p>
+    </iframe>
   </div>
 </section>
 <style>
@@ -37,7 +38,6 @@ const embeddedUrl = url + '#toolbar=1&navpanes=0&view=FitH';
   .reader-open:focus-visible{outline:3px solid #9ed3ca;outline-offset:3px}
   .reader-frame{position:relative;height: min(78vh, 820px);min-height:520px;background:#e8edf0}
   .reader-frame iframe{display:block;width:100%;height:100%;border:0;background:#e8edf0}
-  .reader-fallback{position:absolute;inset:auto 12px 12px;margin:0;padding:9px 12px;border-radius:7px;background:#fff;color:#586a7a;font-size:11px;text-align:center;pointer-events:none}
   @media(max-width:600px){.reader-toolbar{padding:11px 12px}.reader-frame{height:68vh;min-height:420px}.reader-brand>div>span{font-size:10px}.reader-open{min-height:36px;padding:7px 12px}}
   @media(prefers-reduced-motion:reduce){.reader-open{transition:none}.reader-open:hover{transform:none}}
 </style>
