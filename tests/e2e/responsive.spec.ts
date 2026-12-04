@@ -189,10 +189,12 @@ test('published book reader opens the complete PDF directly and keeps the overvi
   await page.goto('/edubooks/books/language-foundations-en/');
   await expect(page.locator('.book-summary h2')).toContainText('About this book');
   await expect(page.locator('.toc-section h2')).toContainText('Table of contents');
-  const readBook = page.getByRole('link', { name: 'Read book online' });
-  await expect(readBook).toHaveAttribute('href', '/edubooks/books/language-foundations-en.pdf');
-  await expect(readBook).toHaveAttribute('target', '_blank');
-  await expect(readBook).toHaveAttribute('rel', 'noopener noreferrer');
+  const readBook = page.getByRole('link', { name: 'Read here' });
+  await expect(readBook).toHaveAttribute('href', '#pdf-reader-viewer');
+  await expect(readBook).toHaveAttribute('aria-controls', 'pdf-reader-viewer');
+  await expect(page.locator('.reader-frame iframe')).toHaveAttribute('loading', 'eager');
+  await readBook.click();
+  await expect(page).toHaveURL(/#pdf-reader-viewer$/);
   const download = page.getByRole('link', { name: 'Download PDF' });
   await expect(download).toHaveAttribute('href', '/edubooks/books/language-foundations-en/download/');
   await expect(page.locator('.pdf-preview-dialog')).toHaveCount(0);
@@ -215,7 +217,7 @@ test('book detail typography, metadata and reading actions fit narrow phone widt
     expect(metrics.summary).toBeLessThanOrEqual(metrics.viewport + 1);
     expect(metrics.toc).toBeLessThanOrEqual(metrics.viewport + 1);
     expect(metrics.actions).toBeLessThanOrEqual(metrics.viewport + 1);
-    await expect(page.getByRole('link', { name: 'Read book online' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Read here' })).toBeVisible();
     await expect(page.locator('.book-summary .description')).toBeVisible();
   }
 });
