@@ -46,6 +46,16 @@ test('responsive design covers mobile, tablet, desktop and large-screen breakpoi
   }
 });
 
+test('homepage omits the Free books hero button and uses an accessible modern vocabulary icon', () => {
+  const home = read('src/pages/index.astro');
+  assert.ok(!home.includes('Browse free books'));
+  assert.ok(!home.includes('Parcourir les livres gratuits'));
+  assert.ok(!home.includes('Ver libros gratuitos'));
+  assert.ok(!home.includes('✳'));
+  assert.ok(home.includes('<svg viewBox="0 0 24 24"'));
+  assert.ok(home.includes('class="practice-icon" aria-hidden="true"'));
+});
+
 test('homepage language edition links are visually separated', () => {
   const css = read('src/styles/site.css');
   assert.ok(css.includes('.home-edition-links{display:flex'));
