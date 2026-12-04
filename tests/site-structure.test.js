@@ -89,7 +89,7 @@ test('published books open the complete PDF directly in the browser reader witho
   for (const token of ['data-en="Explore book"', 'free-access-label', 'data-en="Free PDF"']) assert.ok(card.includes(token), 'Missing review-only card action: ' + token);
   const reader = read('src/components/books/OnlinePdfReader.astro');
   for (const token of ['Table of contents', 'OnlinePdfReader', 'reader-summary', 'Download PDF', 'book.downloadPdf']) assert.ok(detail.includes(token), 'Missing online PDF reader feature: ' + token);
-  for (const token of ['PDF Reader Online', 'data-en="Read"', '<iframe', 'target="_blank"', 'rel="noopener noreferrer"']) assert.ok(reader.includes(token), 'Missing embedded reader control: ' + token);
+  for (const token of ['PDF Reader Online', 'data-en="Read here"', '<iframe', 'target="_blank"', 'rel="noopener noreferrer"']) assert.ok(reader.includes(token), 'Missing embedded reader control: ' + token);
   assert.ok(!detail.includes('Read book online'));
   assert.ok(detail.indexOf('<OnlinePdfReader') < detail.indexOf('<p class="reader-summary"'), 'Reader explanation must follow the embedded reader');
   assert.ok(!detail.includes('<dialog'));
