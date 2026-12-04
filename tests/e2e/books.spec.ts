@@ -36,13 +36,40 @@ test('published edition opens the complete PDF in the browser reader', async ({ 
   await expect(page.locator('.edition-switch a')).toHaveCount(3);
   await expect(page.locator('.book-summary h2')).toContainText('About this book');
   await expect(page.locator('.toc-section h2')).toContainText('Table of contents');
-  const readBook = page.getByRole('link', { name: 'Read book online' });
+  const reader = page.locator('.online-pdf-reader');
+  await expect(reader).toBeVisible();
+  await expect(reader.locator('strong')).toHaveText('PDF Reader Online');
+  await expect(reader.locator('iframe')).toHaveAttribute('src', /language-foundations-en\\.pdf#toolbar=/);
+  const readBook = reader.getByRole('link', { name: 'Read' });
   await expect(readBook).toHaveAttribute('href', '/edubooks/books/language-foundations-en.pdf');
   await expect(readBook).toHaveAttribute('target', '_blank');
   await expect(readBook).toHaveAttribute('rel', 'noopener noreferrer');
+  await expect(page.getByRole('link', { name: 'Read book online' })).toHaveCount(0);
+  const readerCopy = page.locator('.reader-summary');
+  await expect(readerCopy).toContainText('The overview and table of contents remain available on this page.');
+  expect(await reader.evaluate((element) => {
+    const copy = element.parentElement?.querySelector('.reader-summary');
+    return Boolean(copy && (element.compareDocumentPosition(copy) & Node.DOCUMENT_POSITION_FOLLOWING));
+  })).toBe(true);
   await expect(page.getByRole('link', { name: 'Download PDF' })).toHaveAttribute('href', /books\/language-foundations-en\/download\/$/);
   await expect(page.locator('.pdf-preview-dialog, [data-pdf-frame]')).toHaveCount(0);
   await expect(page.locator('.related-editions a')).toHaveCount(2);
+});
+
+test('French PDF reader shows its explanation below the embedded reader and removes the old link', async ({ page }) => {
+  await page.goto('/edubooks/books/english-starter-a1-fr/');
+  await page.locator('[data-lang-toggle]').click();
+  await page.locator('[data-set-lang="fr"]').click();
+  const reader = page.locator('.online-pdf-reader');
+  const copy = page.locator('.reader-summary');
+  await expect(reader.locator('strong')).toHaveText('Lecteur PDF en ligne');
+  await expect(reader.getByRole('link', { name: 'Lire' })).toHaveAttribute('href', '/edubooks/books/english-starter-a1-fr.pdf');
+  await expect(copy).toHaveText('Lisez le livre publié complet dans le lecteur PDF intégré à votre navigateur. La présentation et le sommaire restent disponibles sur cette page.');
+  expect(await reader.evaluate((element) => {
+    const summary = element.parentElement?.querySelector('.reader-summary');
+    return Boolean(summary && (element.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING));
+  })).toBe(true);
+  await expect(page.getByRole('link', { name: 'Lire le livre en ligne' })).toHaveCount(0);
 });
 
 test('English Starter A1 has three localized published editions', async ({ page }) => {

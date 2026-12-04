@@ -31,12 +31,17 @@ test('every published edition has a localized free-PDF cover asset', () => {
 test('published catalogue editions expose both preview and full PDF paths', () => {
   const catalog = read('src/data/catalog.ts');
   const detail = read('src/components/books/BookPreview.astro');
+  const reader = read('src/components/books/OnlinePdfReader.astro');
   const download = read('src/pages/books/[slug]/download.astro');
   assert.match(catalog, /published editions require a safe PDF preview/);
   assert.match(catalog, /published editions require a full PDF/);
-  assert.match(detail, /Read book online/);
+  assert.match(detail, /OnlinePdfReader/);
   assert.match(detail, /book\.downloadPdf/);
-  assert.doesNotMatch(detail, /<dialog|<iframe|showModal\(\)/);
+  assert.doesNotMatch(detail, /Read book online|<dialog|<iframe|showModal\(\)/);
+  assert.match(detail, /reader-summary/);
+  assert.match(reader, /PDF Reader Online/);
+  assert.match(reader, /data-en="Read"/);
+  assert.match(reader, /<iframe/);
   assert.match(detail, /Download PDF/);
   assert.ok(download.includes('book.downloadPdf'));
   assert.match(download, /Download PDF/);

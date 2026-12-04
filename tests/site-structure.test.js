@@ -77,9 +77,12 @@ test('published books open the complete PDF directly in the browser reader witho
   const download = read('src/pages/books/[slug]/download.astro');
   const catalog = read('src/data/catalog.ts');
   for (const token of ['data-en="Explore book"', 'free-access-label', 'data-en="Free PDF"']) assert.ok(card.includes(token), 'Missing review-only card action: ' + token);
-  for (const token of ['Table of contents', 'Read book online', 'Download PDF', 'book.downloadPdf', 'target="_blank"', 'rel="noopener noreferrer"']) assert.ok(detail.includes(token), 'Missing direct PDF reader feature: ' + token);
+  const reader = read('src/components/books/OnlinePdfReader.astro');
+  for (const token of ['Table of contents', 'OnlinePdfReader', 'reader-summary', 'Download PDF', 'book.downloadPdf']) assert.ok(detail.includes(token), 'Missing online PDF reader feature: ' + token);
+  for (const token of ['PDF Reader Online', 'data-en="Read"', '<iframe', 'target="_blank"', 'rel="noopener noreferrer"']) assert.ok(reader.includes(token), 'Missing embedded reader control: ' + token);
+  assert.ok(!detail.includes('Read book online'));
+  assert.ok(detail.indexOf('<OnlinePdfReader') < detail.indexOf('<p class="reader-summary"'), 'Reader explanation must follow the embedded reader');
   assert.ok(!detail.includes('<dialog'));
-  assert.ok(!detail.includes('<iframe'));
   assert.ok(!detail.includes('data-pdf-frame'));
   assert.ok(!detail.includes('showModal()'));
   assert.ok(route.includes("book.status === 'published'"));
@@ -176,7 +179,7 @@ test('mobile tab bar replaces Explore with a direct, accessible library search d
 
 test('FAQ explains direct browser PDF reading and links to key library routes', () => {
   const faq = read('src/pages/faq.astro');
-  for (const token of ['Read book online', 'complete PDF directly', 'No file upload', 'Download PDF', 'books/', 'terms/', 'contact/', 'data-en=', 'data-fr=', 'data-es=']) {
+  for (const token of ['PDF Reader Online', 'Select Read', 'complete book directly', 'No file upload', 'Download PDF', 'books/', 'terms/', 'contact/', 'data-en=', 'data-fr=', 'data-es=']) {
     assert.ok(faq.includes(token), 'Missing FAQ content or internal link: ' + token);
   }
 });
