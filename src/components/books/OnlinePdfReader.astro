@@ -11,17 +11,17 @@ const embeddedUrl = url + '#toolbar=1&navpanes=0&view=FitH';
       <span class="reader-file-icon" aria-hidden="true">PDF</span>
       <div>
         <strong data-en="PDF Reader Online" data-fr="Lecteur PDF en ligne" data-es="Lector PDF en línea">PDF Reader Online</strong>
-        <span data-en="Read the complete book here" data-fr="Lisez le livre complet ici" data-es="Lee el libro completo aquí">Read the complete book here</span>
+        <span data-en="Read and browse the complete book here" data-fr="Lisez et parcourez le livre complet ici" data-es="Lee y explora el libro completo aquí">Read and browse the complete book here</span>
       </div>
     </div>
-    <a class="reader-open" href={url} target="_blank" rel="noopener noreferrer">
-      <span data-en="Read" data-fr="Lire" data-es="Leer">Read</span>
-      <span aria-hidden="true">↗</span>
+    <a class="reader-open" href="#pdf-reader-frame">
+      <span data-en="Read here" data-fr="Lire ici" data-es="Leer aquí">Read here</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </header>
   <div class="reader-frame">
-    <iframe src={embeddedUrl} title="PDF book reader" loading="lazy">
-      <p data-en="Your browser cannot display this PDF inline. Use the Read button above to open it." data-fr="Votre navigateur ne peut pas afficher ce PDF ici. Utilisez le bouton Lire ci-dessus pour l’ouvrir." data-es="Tu navegador no puede mostrar este PDF aquí. Usa el botón Leer de arriba para abrirlo.">Your browser cannot display this PDF inline. Use the Read button above to open it.</p>
+    <iframe id="pdf-reader-frame" src={embeddedUrl} title="PDF book reader" loading="eager">
+      <p data-en="Your browser cannot display this PDF inline. Enable PDF viewing in your browser or use the Download PDF option below." data-fr="Votre navigateur ne peut pas afficher ce PDF ici. Activez l’affichage des PDF dans votre navigateur ou utilisez l’option de téléchargement ci-dessous." data-es="Tu navegador no puede mostrar este PDF aquí. Activa la visualización de PDF o utiliza la opción de descarga que aparece debajo.">Your browser cannot display this PDF inline. Enable PDF viewing in your browser or use the Download PDF option below.</p>
     </iframe>
   </div>
 </section>
@@ -34,10 +34,12 @@ const embeddedUrl = url + '#toolbar=1&navpanes=0&view=FitH';
   .reader-brand strong{font-size:13px;line-height:1.3}
   .reader-brand>div>span{color:#c8d8e2;font-size:11px}
   .reader-open{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;min-height:38px;padding:8px 15px;border-radius:8px;background:#fff;color:#183452;font-size:12px;font-weight:900;text-decoration:none;transition:transform .18s ease,background .18s ease}
+  .reader-open svg{width:15px;height:15px}
   .reader-open:hover{transform:translateY(-1px);background:#e9f3f0}
   .reader-open:focus-visible{outline:3px solid #9ed3ca;outline-offset:3px}
-  .reader-frame{position:relative;height: min(78vh, 820px);min-height:520px;background:#e8edf0}
+  .reader-frame{position:relative;height:min(78vh,820px);min-height:520px;background:#e8edf0}
   .reader-frame iframe{display:block;width:100%;height:100%;border:0;background:#e8edf0}
+  #pdf-reader-frame:focus{outline:3px solid #388b82;outline-offset:-3px}
   @media(max-width:600px){.reader-toolbar{padding:11px 12px}.reader-frame{height:68vh;min-height:420px}.reader-brand>div>span{font-size:10px}.reader-open{min-height:36px;padding:7px 12px}}
   @media(prefers-reduced-motion:reduce){.reader-open{transition:none}.reader-open:hover{transform:none}}
 </style>
