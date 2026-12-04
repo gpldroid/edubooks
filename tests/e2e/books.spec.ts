@@ -40,10 +40,12 @@ test('published edition opens the complete PDF in the browser reader', async ({ 
   await expect(reader).toBeVisible();
   await expect(reader.locator('strong')).toHaveText('PDF Reader Online');
   await expect(reader.locator('iframe')).toHaveAttribute('src', /language-foundations-en\\.pdf#toolbar=/);
-  const readBook = reader.getByRole('link', { name: 'Read' });
-  await expect(readBook).toHaveAttribute('href', '/edubooks/books/language-foundations-en.pdf');
-  await expect(readBook).toHaveAttribute('target', '_blank');
-  await expect(readBook).toHaveAttribute('rel', 'noopener noreferrer');
+  const readBook = reader.getByRole('link', { name: 'Read here' });
+  await expect(readBook).toHaveAttribute('href', '#pdf-reader-viewer');
+  await expect(readBook).toHaveAttribute('aria-controls', 'pdf-reader-viewer');
+  await expect(reader.locator('iframe')).toHaveAttribute('loading', 'eager');
+  await readBook.click();
+  await expect(page).toHaveURL(/#pdf-reader-viewer$/);
   await expect(page.getByRole('link', { name: 'Read book online' })).toHaveCount(0);
   const readerCopy = page.locator('.reader-summary');
   await expect(readerCopy).toContainText('The overview and table of contents remain available on this page.');
@@ -63,7 +65,7 @@ test('French PDF reader shows its explanation below the embedded reader and remo
   const reader = page.locator('.online-pdf-reader');
   const copy = page.locator('.reader-summary');
   await expect(reader.locator('strong')).toHaveText('Lecteur PDF en ligne');
-  await expect(reader.getByRole('link', { name: 'Lire' })).toHaveAttribute('href', '/edubooks/books/english-starter-a1-fr.pdf');
+  await expect(reader.getByRole('link', { name: 'Lire ici' })).toHaveAttribute('href', '#pdf-reader-viewer');
   await expect(copy).toHaveText('Lisez le livre publié complet dans le lecteur PDF intégré à votre navigateur. La présentation et le sommaire restent disponibles sur cette page.');
   expect(await reader.evaluate((element) => {
     const summary = element.parentElement?.querySelector('.reader-summary');
@@ -106,7 +108,8 @@ test('homepage links directly to all nine language editions without decorative c
   await page.goto('/edubooks/');
   await expect(page.locator('.home-edition-links a')).toHaveCount(9);
   await expect(page.locator('.publication-index, .practice-number')).toHaveCount(0);
-  await expect(page.locator('.hero a.button-3d')).toHaveAttribute('href', '/edubooks/books/');
+  await expect(page.locator('.hero a.button-3d')).toHaveCount(0);
+  await expect(page.getByText('Browse free books')).toHaveCount(0);
 });
 
 test('mobile tab bar Search opens the catalogue and focuses its search field', async ({ page }) => {
