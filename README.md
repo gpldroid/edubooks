@@ -58,7 +58,9 @@ Explicit `ASTRO_SITE` and `ASTRO_BASE_PATH` values take precedence over automati
 - [Project handover](docs/PROJECT-HANDOVER.md)
 - [Website publishing model](docs/SITE-ONLY-PUBLISHING-MODEL.md)
 - [Book library and PDF preview](docs/BOOK-LIBRARY-PREVIEW.md)
-- [Editorial release checklist](docs/EDITORIAL-RELEASE-CHECKLIST.md)\n- [Editorial review register — all current and future editions](docs/EDITORIAL-REVIEW-REGISTER.md)\n- [Reusable per-edition review record template](docs/templates/EDITION-REVIEW-RECORD.md)
+- [Editorial release checklist](docs/EDITORIAL-RELEASE-CHECKLIST.md)
+- [Editorial review register — all current and future editions](docs/EDITORIAL-REVIEW-REGISTER.md)
+- [Reusable per-edition review record template](docs/templates/EDITION-REVIEW-RECORD.md)
 - [Rights and licence register](docs/RIGHTS-AND-LICENSE-REGISTER.md)
 - [Current work register](docs/REMAINING-WORK-REGISTER.md)
 
