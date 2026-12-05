@@ -28,7 +28,7 @@ test('library search and category controls remain usable with published editions
   await expect(page.locator('.book-card')).toHaveCount(9);
 });
 
-test('published edition opens the complete PDF in the browser reader', async ({ page }) => {
+test('published edition renders the complete PDF with PDF.js canvas controls', async ({ page }) => {
   await page.goto('/edubooks/books/language-foundations-en/');
   await expect(page.getByRole('heading', { name: 'Language Foundations' })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index/);
@@ -46,7 +46,7 @@ test('published edition opens the complete PDF in the browser reader', async ({ 
   await expect(reader.locator('iframe')).toHaveAttribute('id', 'pdf-reader-frame');
   await expect(page.getByRole('link', { name: 'Read book online' })).toHaveCount(0);
   const readerCopy = page.locator('.reader-summary');
-  await expect(readerCopy).toContainText('The overview and table of contents remain available on this page.');
+  await expect(readerCopy).toContainText('Navigate pages and adjust the zoom without leaving this page.');
   expect(await reader.evaluate((element) => {
     const copy = element.parentElement?.querySelector('.reader-summary');
     return Boolean(copy && (element.compareDocumentPosition(copy) & Node.DOCUMENT_POSITION_FOLLOWING));
@@ -63,8 +63,8 @@ test('French PDF reader shows its explanation below the embedded reader and remo
   const reader = page.locator('.online-pdf-reader');
   const copy = page.locator('.reader-summary');
   await expect(reader.locator('strong')).toHaveText('Lecteur PDF en ligne');
-  await expect(reader.getByRole('link', { name: 'Lire ici' })).toHaveAttribute('href', '#pdf-reader-frame');
-  await expect(copy).toHaveText('Lisez le livre publié complet dans le lecteur PDF intégré à votre navigateur. La présentation et le sommaire restent disponibles sur cette page.');
+  await expect(reader.getByRole('link', { name: 'Lire ici' })).toHaveAttribute('href', '#pdf-reader-canvas');
+  await expect(copy).toHaveText('Lisez le livre publié complet avec le lecteur PDF.js. Parcourez les pages et ajustez le zoom sans quitter cette page.');
   expect(await reader.evaluate((element) => {
     const summary = element.parentElement?.querySelector('.reader-summary');
     return Boolean(summary && (element.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING));
