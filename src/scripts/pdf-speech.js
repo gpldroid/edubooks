@@ -133,7 +133,7 @@
         const pageNumber = Math.max(1, Math.min(document.numPages, Number(reader.querySelector('[data-pdf-page]')?.value) || 1));
         const page = await document.getPage(pageNumber);
         const textContent = await page.getTextContent();
-        const text = textContent.items.map((item) => typeof item.str === 'string' ? item.str : '').filter(Boolean).join(' ').replace(/\\s+/g, ' ').trim();
+        const text = textContent.items.map((item) => typeof item.str === 'string' ? item.str : '').filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
         if (!text) {
           setStatus('No readable text was found on this page. It may contain only scanned images.');
           setButtons('idle');
