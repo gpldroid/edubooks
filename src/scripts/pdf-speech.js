@@ -29,6 +29,25 @@
         <button type="button" data-speech-stop disabled>Stop</button>
       </div>`;
     nav.insertAdjacentElement('afterend', panel);
+    const style = document.createElement('style');
+    style.textContent = `
+      .pdf-speech-controls{display:grid;gap:12px;padding:14px 16px;border-bottom:1px solid #dce6e4;background:#fbfcfc;color:#183452}
+      .pdf-speech-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+      .pdf-speech-heading strong{font-size:13px}
+      .pdf-speech-status{color:#586a7a;font-size:12px;line-height:1.5}
+      .pdf-speech-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+      .pdf-speech-row label{display:flex;align-items:center;gap:8px;color:#40576b;font-size:12px;font-weight:700}
+      .pdf-speech-row select{max-width:100%;min-height:34px;padding:5px 8px;border:1px solid #d6e0e0;border-radius:7px;background:#fff;color:#183452;font:inherit}
+      .pdf-speech-rate input{width:110px;accent-color:#28776f}
+      .pdf-speech-rate output{min-width:30px;color:#183452;font-variant-numeric:tabular-nums}
+      .pdf-speech-actions{display:flex;flex-wrap:wrap;gap:7px}
+      .pdf-speech-actions button{min-height:35px;padding:7px 13px;border:1px solid #d6e0e0;border-radius:7px;background:#fff;color:#183452;font-size:12px;font-weight:800;cursor:pointer}
+      .pdf-speech-actions button:first-child{border-color:#183452;background:#183452;color:#fff}
+      .pdf-speech-actions button:disabled{opacity:.4;cursor:not-allowed}
+      .pdf-speech-actions button:focus-visible,.pdf-speech-row select:focus-visible,.pdf-speech-rate input:focus-visible{outline:3px solid #388b82;outline-offset:2px}
+      @media(max-width:600px){.pdf-speech-row{align-items:flex-start;flex-direction:column;gap:9px}.pdf-speech-row label{flex-wrap:wrap}.pdf-speech-row select{width:100%}}
+    `;
+    reader.append(style);
 
     const voiceSelect = panel.querySelector('[data-speech-voice]');
     const rateInput = panel.querySelector('[data-speech-rate]');
