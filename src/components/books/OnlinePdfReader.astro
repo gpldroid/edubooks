@@ -178,6 +178,7 @@ const { url } = Astro.props;
       controls.forEach((control) => { control.disabled = false; });
       totalLabel.textContent = String(pdfDocument.numPages);
       pageInput.max = String(pdfDocument.numPages);
+      pageWrap.hidden = false;
       await renderCurrentPage();
 
       if ('ResizeObserver' in window) {
