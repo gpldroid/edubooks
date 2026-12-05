@@ -1,56 +1,65 @@
 # EduBooks — Rights and licence register
 
-**Status:** Open control register. This file is not a blanket licence or a declaration that all assets are cleared.
+**Updated:** 2026-12-05  
+**Status:** Open control register. This document is not legal advice, a blanket licence or proof that every asset is cleared.
 
 ## Publication rule
 
-No book edition may enter the public catalogue until rights and attribution have been checked for the complete edition and all accompanying assets. Technical build success does not establish copyright ownership or permission.
+Every edition and every accompanying asset must have a traceable rights/source decision. Technical build success, file presence, original-looking artwork or an owner statement about one group of assets does not automatically clear other material.
 
-## Required evidence for each edition
+Use the [edition review record template](templates/EDITION-REVIEW-RECORD.md) to document rights checks for each language edition. Record asset-level evidence below or link to an itemized audit.
 
-| Material | Evidence required | Status |
+## Scope and historical owner confirmations
+
+The 2026-11-22 audit covered the six manuscript editions and six current catalogue covers for Language Foundations and Essential Vocabulary. The owner confirmation recorded at that time applies only to the text/materials and the six named covers described in the historical records. It must not be silently extended to English Starter A1, future titles, third-party excerpts, fonts or other assets.
+
+- Historical audit: [Asset rights audit — 2026-11-22](editorial/asset-rights-audit-2026-11-22.md).
+- Six confirmed cover paths are listed in that audit.
+- The audit expressly excluded legacy files under `public/images/gumroad-covers/`.
+- Any separate permission or rights evidence for English Starter A1 must be recorded with its own source and date before being treated as cleared.
+
+## Rights evidence required for every edition
+
+| Material | Required evidence | Current control |
 |---|---|---|
-| Manuscript text | Author/rights-holder confirmation and record of any third-party excerpts | Owner confirmation received 2026-11-22 for all six editions; third-party excerpts still require itemized source review |
-| Six current catalogue covers | Owner confirmation for website use and PDF embedding | Confirmed by owner 2026-11-22; exact six `public/covers/*.svg` paths recorded in `docs/editorial/asset-rights-audit-2026-11-22.md` |\n| Other illustrations, icons and interface assets | Creator, source, licence/permission and required attribution | Pending itemized review; legacy `public/images/gumroad-covers/` excluded |
-| PDF font — DejaVu Sans | Exact package/version and licence compatible with PDF embedding | CI now installs `fonts-dejavu-core` explicitly and archives package version and `/usr/share/doc/fonts-dejavu-core/copyright` in internal review artifacts; capture and inspect these artifacts for every final run |\n| Web fonts / SVG fallback | Runtime source and licence for any downloaded or bundled font | Source scan found no local font binary; `Arial,sans-serif` in SVG is a fallback declaration, not a bundled font. Confirm no runtime external font fetch before release |
-| Icons and interface assets | Source and applicable licence | Review required |
-| External quotations or extracts | Exact source, permitted use, attribution and any limits | Pending per occurrence |
-| PDF and preview files | Source manuscript commit, production run and checksum | Required at release |
+| Manuscript text | Author/rights-holder identity, ownership or licence evidence, third-party source review | Historical owner declaration exists for the six editions in the 2026-11-22 record; verify and record evidence separately for English Starter A1 and all future editions |
+| Quotations, excerpts and examples | Exact source, permitted use, attribution and any word/territory/time limits | Review each occurrence; unresolved items remain open |
+| Cover and illustrations | Creator, source/creation record, permission or licence, allowed website/PDF/promotional uses | Six covers for the first two titles have a scoped owner confirmation; do not extend it to other covers |
+| Fonts | Package/provider, exact version, licence and PDF embedding permission | Capture the exact installed DejaVu package/version and archive its licence notice for each final build |
+| Web fonts and SVG fallbacks | Whether font files are bundled or fetched at runtime; provider and licence | Recheck when assets or runtime imports change |
+| Icons and interface artwork | Creator/source, licence or owner confirmation and attribution | Itemized review required |
+| Generated PDFs and samples | Source manuscript commit, build workflow/run, filenames, page counts and SHA-256 checksums | Required for each release |
+| Third-party data or branded examples | Source, terms, permitted use and attribution | Review per occurrence |
 
-## Asset register template
+## Asset register
 
 For each asset, record:
-- Asset name and path.
+- Asset name and repository path.
+- Edition(s) and output(s) where it appears.
 - Creator or rights holder.
 - Source URL or creation record.
-- Licence or written permission and date.
-- Attribution text, if required.
-- Allowed uses (website, PDF, cover, preview, social sharing).
-- Restrictions and expiry, if any.
-- Reviewer and review date.
+- Licence, written permission or owner confirmation, including date and evidence location.
+- Allowed uses: website, PDF embedding, preview, promotion or other.
+- Required attribution.
+- Restrictions, territory, duration and expiry.
+- Reviewer, review date and decision.
 
 ## Current release restrictions
 
-- Draft catalogue entries may identify editions under review, but must remain clearly marked, noindex, and without preview/download files.
-- An edition may change to `published` only after every release gate and owner authorization are documented.
-- Internal PDF review candidates must remain GitHub Actions artifacts and must not be copied to `public/`.
+- Draft catalogue entries must remain noindex and must not expose public preview or download files.
+- Do not mark an edition's rights gate complete until evidence for its text and all material assets has been recorded.
+- Internal PDF review candidates must remain workflow artifacts and must not be copied into `public/`.
 - Historical PDFs removed from the public directory are not approved for reuse.
-- Do not add a permissive repository-wide `LICENSE` until the owner has selected a licence and confirmed that every included file can be distributed under it.
-- Third-party fonts, artwork, icons and quoted material must be documented independently.\n- The owner's cover confirmation does not extend to legacy Gumroad covers or other third-party assets.
+- Do not add a repository-wide permissive `LICENSE` until the publisher confirms that every included file may be distributed under the selected licence.
+- Legacy files in `public/images/gumroad-covers/` remain excluded unless separately cleared.
+- Rights confirmation for one title or language edition does not automatically cover another title or language edition.
 
-## Approval record
+## Outstanding controls
 
-The owner confirmed on 2026-11-22 that they hold copyright and distribution rights for the texts and materials used in all six editions and authorize preparation for free publication on EduBooks. This is recorded as an owner declaration in this internal register, not as learner-facing book content. It does not replace itemized asset/source records, independent review, accessibility and PDF proof, or edition-specific release approval.
+1. Verify and document rights/source review for English Starter A1 in EN, FR and ES.
+2. Complete itemized review of third-party text, quotations, examples, icons and visual elements across all nine published editions.
+3. Capture the exact DejaVu font package/version and licence notice for each final PDF build.
+4. Confirm whether any third-party font is fetched at runtime and record its licence or remove it.
+5. Create a rights record for every new title and language edition before publication.
 
-## Additional owner confirmation — six catalogue covers (2026-11-22)
-
-The owner explicitly confirmed that they hold the rights to use and distribute all six current catalogue covers in `public/covers/` on the EduBooks website and to embed them in the six PDF editions:
-
-- `public/covers/language-foundations-en.svg`
-- `public/covers/language-foundations-fr.svg`
-- `public/covers/language-foundations-es.svg`
-- `public/covers/essential-vocabulary-en.svg`
-- `public/covers/essential-vocabulary-fr.svg`
-- `public/covers/essential-vocabulary-es.svg`
-
-This owner confirmation is recorded for the six named cover files and stated uses. It does not extend to legacy Gumroad covers, font packages, third-party excerpts or any other asset not named above. Legacy files under `public/images/gumroad-covers/` remain excluded from this website release unless separately cleared.
+**Do not publish a blanket rights-cleared statement while any material asset or source remains unresolved.**
