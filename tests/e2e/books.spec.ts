@@ -7,7 +7,7 @@ test('book library lists nine free PDF language editions', async ({ page }) => {
   await page.goto(libraryPath);
   await expect(page.getByRole('heading', { name: 'Explore the library' })).toBeVisible();
   await expect(page.locator('.book-card')).toHaveCount(9);
-  await expect(page.locator('.free-access-label')).toHaveCount(9);
+  await expect(page.locator('.listen-cta')).toHaveCount(9);
   await expect(page.locator('.category-count, .results-total')).toHaveCount(0);
   await expect(page.locator('.edition-pill')).toHaveCount(9);
   await expect(page.getByRole('link', { name: /download pdf/i })).toHaveCount(0);

@@ -2,7 +2,7 @@
 interface Props { url: string; }
 const { url } = Astro.props;
 ---
-<section class="online-pdf-reader" aria-label="Online PDF reader" data-pdf-url={url}>
+<section class="online-pdf-reader" id="listen-to-pdf" aria-label="Online PDF reader" data-pdf-url={url}>
   <button class="reader-open reader-trigger" type="button" data-reader-open aria-controls="pdf-reader-content">
     <span data-en="Read here" data-fr="Lire ici" data-es="Leer aquí">Read here</span><span aria-hidden="true">↓</span>
   </button>
@@ -146,6 +146,7 @@ const { url } = Astro.props;
       openButton.hidden = false;
       openButton.focus();
     });
+    if (window.location.hash === '#listen-to-pdf') openButton.click();
   }
 </script>
 <style>

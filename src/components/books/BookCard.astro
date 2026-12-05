@@ -3,6 +3,7 @@ import type { Book, LearningCategory } from '../../data/catalog';
 interface Props { book: Book; category?: LearningCategory; base: string; }
 const { book, category, base } = Astro.props;
 const detailUrl = `${base}books/${book.slug}/`;
+const listenUrl = `${detailUrl}#listen-to-pdf`;
 const searchable = [book.title, book.titleFr, book.titleEs, book.description, book.descriptionFr, book.descriptionEs, ...(book.subjects ?? []), book.language, category?.nameEn, category?.nameFr, category?.nameEs].filter(Boolean).join(' ');
 const coverUrl = `${base}${book.cover.slice(1)}`;
 ---
@@ -16,7 +17,16 @@ const coverUrl = `${base}${book.cover.slice(1)}`;
     <p data-en={book.description} data-fr={book.descriptionFr} data-es={book.descriptionEs}>{book.description}</p>
     <div class="book-card-actions">
       <a class="button-3d button-3d--compact" href={detailUrl} data-en="Explore book" data-fr="Voir le livre" data-es="Ver el libro">Explore book</a>
-      <span class="free-access-label" data-en="Free PDF" data-fr="PDF gratuit" data-es="PDF gratis">Free PDF</span>
+      {book.status === 'published' && book.downloadPdf && <a class="button-3d button-3d--compact listen-cta" href={listenUrl}>
+        <svg class="listen-pdf-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path class="pdf-icon-shadow" d="M9 3.5h12l6 6v18a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-22a2 2 0 0 1 2-2Z"/>
+          <path class="pdf-icon-page" d="M7 2.5h12l6 6v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-22a2 2 0 0 1 2-2Z"/>
+          <path class="pdf-icon-fold" d="M19 2.5v6h6"/>
+          <path class="pdf-icon-lines" d="M9 15h10M9 18.5h10"/>
+          <path class="pdf-icon-play" d="m12 22 7 3.5-7 3.5z"/>
+        </svg>
+        <span data-en="Listen to book" data-fr="Écouter le livre" data-es="Escuchar el libro">Listen to book</span>
+      </a>}
     </div>
   </div>
 </article>
@@ -30,12 +40,20 @@ const coverUrl = `${base}${book.cover.slice(1)}`;
 .book-card:hover .book-cover img{transform:scale(1.035)}
 .preview-badge{position:absolute;right:12px;bottom:12px;padding:6px 10px;border-radius:999px;background:#183452;color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;box-shadow:0 4px 10px rgb(0 0 0 / 15%)}
 .book-card-copy{position:relative;padding:19px 20px 20px;transform:translateZ(5px)}
-.book-card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}.book-category{font-size:11px;color:#388b82;font-weight:800}.edition-pill{flex:none;padding:5px 8px;border-radius:7px;background:#eef3f2;color:#35566b;font-size:10px;font-weight:900;letter-spacing:.08em}.free-access-label{display:inline-flex;align-items:center;justify-content:center;flex:1 1 110px;min-height:38px;padding:8px 10px;border:1px solid #dce8e4;border-radius:9px;background:#edf5f2;color:#28776f;font-size:11px;font-weight:800}
+.book-card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}.book-category{font-size:11px;color:#388b82;font-weight:800}.edition-pill{flex:none;padding:5px 8px;border-radius:7px;background:#eef3f2;color:#35566b;font-size:10px;font-weight:900;letter-spacing:.08em}
 .book-card h2{font-size:clamp(19px,2vw,23px);line-height:1.3;margin:8px 0;color:#183452}
 .book-card h2 a{color:inherit;text-decoration:none}
 .book-card p{font-size:14px;color:#586a7a;margin:0 0 18px;line-height:1.7}
 .book-card-actions{display:flex;flex-wrap:wrap;gap:10px}
-.book-card-actions .button-3d{flex:1 1 110px;text-decoration:none;font-size:12px}
-@media(max-width:420px){.book-card-actions{display:grid;grid-template-columns:1fr 1fr}}
+.book-card-actions .button-3d{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:1 1 110px;min-width:0;text-decoration:none;font-size:12px;white-space:normal;text-align:center}
+.book-card-actions .listen-cta{background:linear-gradient(145deg,#e8f5f1,#cfe8df);color:#183f4b;border:1px solid #b7d8ce;box-shadow:0 3px 0 #8ebcaf,0 6px 12px rgb(24 52 82 / 10%)}
+.listen-pdf-icon{width:25px;height:25px;flex:none;overflow:visible;filter:drop-shadow(0 2px 2px rgb(16 31 50 / 18%))}
+.pdf-icon-shadow{fill:#7fb4a8;transform:translate(2px,2px)}
+.pdf-icon-page{fill:#fff;stroke:#28776f;stroke-width:1.3;stroke-linejoin:round}
+.pdf-icon-fold{fill:none;stroke:#28776f;stroke-width:1.3;stroke-linejoin:round}
+.pdf-icon-lines{fill:none;stroke:#8aa9a2;stroke-width:1.3;stroke-linecap:round}
+.pdf-icon-play{fill:#28776f;stroke:#28776f;stroke-width:.7;stroke-linejoin:round}
+.book-card-actions .listen-cta:hover{filter:brightness(1.035)}
+@media(max-width:420px){.book-card-actions{display:grid;grid-template-columns:1fr 1fr}.book-card-actions .button-3d{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){.book-card{transition:none}.book-card:hover{transform:none}.book-card:hover .book-cover img{transform:none}}
 </style>

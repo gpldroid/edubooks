@@ -86,7 +86,7 @@ test('published books use the PDF.js canvas reader without an iframe or upload d
   const route = read('src/pages/books/[slug].astro');
   const download = read('src/pages/books/[slug]/download.astro');
   const catalog = read('src/data/catalog.ts');
-  for (const token of ['data-en="Explore book"', 'free-access-label', 'data-en="Free PDF"']) assert.ok(card.includes(token), 'Missing review-only card action: ' + token);
+  for (const token of ['data-en="Explore book"', 'listen-cta', 'data-en="Listen to book"', 'data-fr="Écouter le livre"', 'data-es="Escuchar el libro"', 'href={listenUrl}']) assert.ok(card.includes(token), 'Missing localized listen card action: ' + token);
   const reader = read('src/components/books/OnlinePdfReader.astro');
   for (const token of ['Table of contents', 'INSIDE THE BOOK', 'OnlinePdfReader', 'Download PDF', 'book.downloadPdf']) assert.ok(detail.includes(token), 'Missing online PDF reader feature: ' + token);
   for (const token of ['data-reader-open', 'data-reader-content', 'data-en="Read here"', '<canvas', 'data-pdf-url={url}', 'pdfjs-dist@4.10.38', 'GlobalWorkerOptions.workerSrc', 'data-pdf-next', 'data-pdf-zoom-in', 'data-pdf-fit']) assert.ok(reader.includes(token), 'Missing PDF.js reader feature: ' + token);
