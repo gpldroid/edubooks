@@ -70,7 +70,7 @@ test('French PDF reader shows its explanation below the embedded reader and remo
   await page.locator('[data-set-lang="fr"]').click();
   const reader = page.locator('.online-pdf-reader');
   const copy = page.locator('.reader-summary');
-  await expect(reader.locator('strong')).toHaveText('Lecteur PDF en ligne');
+  await expect(reader.locator('.reader-brand strong')).toHaveText('Lecteur PDF en ligne');
   await expect(reader.getByRole('link', { name: 'Lire ici' })).toHaveAttribute('href', '#pdf-reader-canvas');
   await expect(copy).toHaveText('Lisez le livre publié complet avec le lecteur PDF.js. Parcourez les pages et ajustez le zoom sans quitter cette page.');
   expect(await reader.evaluate((element) => {
