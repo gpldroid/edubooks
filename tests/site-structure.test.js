@@ -92,7 +92,11 @@ test('published books use the PDF.js canvas reader without an iframe or upload d
   for (const token of ['data-reader-open', 'data-reader-content', 'data-en="Read here"', '<canvas', 'data-pdf-url={url}', 'pdfjs-dist@4.10.38', 'GlobalWorkerOptions.workerSrc', 'data-pdf-next', 'data-pdf-zoom-in', 'data-pdf-fit']) assert.ok(reader.includes(token), 'Missing PDF.js reader feature: ' + token);
   assert.ok(!reader.includes('<iframe'), 'PDF.js reader must not use an iframe');
   assert.ok(!detail.includes('Read book online'));
-  assert.ok(detail.indexOf('<figure class="detail-cover"') < detail.indexOf('<section class="toc-section"'), 'Table of contents must follow the cover image');\n  assert.ok(reader.indexOf('data-reader-open') < reader.indexOf('data-reader-content'), 'Read here trigger must precede the hidden reader');\n  assert.ok(reader.includes('readerContent.hidden = false'), 'Reader must open only after the trigger is activated');\n  assert.ok(!detail.includes('reader-summary'));\n  assert.ok(!read('src/layouts/BaseLayout.astro').includes('An independent educational publishing project by Imad Limrani.'));
+  assert.ok(detail.indexOf('<figure class="detail-cover"') < detail.indexOf('<section class="toc-section"'), 'Table of contents must follow the cover image');
+  assert.ok(reader.indexOf('data-reader-open') < reader.indexOf('data-reader-content'), 'Read here trigger must precede the hidden reader');
+  assert.ok(reader.includes('readerContent.hidden = false'), 'Reader must open only after the trigger is activated');
+  assert.ok(!detail.includes('reader-summary'));
+  assert.ok(!read('src/layouts/BaseLayout.astro').includes('An independent educational publishing project by Imad Limrani.'));
   assert.ok(!detail.includes('<dialog'));
   assert.ok(!detail.includes('data-pdf-frame'));
   assert.ok(!detail.includes('showModal()'));
