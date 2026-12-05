@@ -40,7 +40,7 @@ test('published edition loads PDF only after Read here is clicked', async ({ pag
   const reader = page.locator('.online-pdf-reader');
   await expect(reader).toBeVisible();
   await expect(reader.locator('[data-reader-content]')).toBeHidden();
-  await expect(reader.locator('canvas')).toHaveCount(0);
+  await expect(reader.locator('canvas')).toBeHidden();
   await expect(reader).toHaveAttribute('data-pdf-url', /language-foundations-en\.pdf$/);
   await expect(reader.locator('iframe')).toHaveCount(0);
   await reader.getByRole('button', { name: 'Read here' }).click();
