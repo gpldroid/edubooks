@@ -38,7 +38,7 @@ test('published edition renders the complete PDF with PDF.js canvas controls', a
   await expect(page.locator('.toc-section h2')).toContainText('Table of contents');
   const reader = page.locator('.online-pdf-reader');
   await expect(reader).toBeVisible();
-  await expect(reader.locator('strong')).toHaveText('PDF Reader Online');
+  await expect(reader.locator('.reader-brand strong')).toHaveText('PDF Reader Online');
   await expect(reader).toHaveAttribute('data-pdf-url', /language-foundations-en\.pdf$/);
   await expect(reader.locator('iframe')).toHaveCount(0);
   await expect(reader.getByRole('link', { name: 'Read here' })).toHaveAttribute('href', '#pdf-reader-canvas');
