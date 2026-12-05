@@ -268,3 +268,50 @@ test('DM Sans stylesheet is enabled directly instead of relying on a print-media
   expect([null, 'all']).toContain(attributes.media);
   expect(attributes.onload).toBeNull();
 });
+
+test('mobile reading text stays inside the page gutters on editorial and book pages', async ({ page }) => {
+  const routes = [
+    '/edubooks/about/',
+    '/edubooks/terms/',
+    '/edubooks/privacy/',
+    '/edubooks/contact/',
+    '/edubooks/faq/',
+    '/edubooks/books/language-foundations-en/'
+  ];
+
+  for (const width of [320, 360, 390, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const route of routes) {
+      await page.goto(route);
+      const metrics = await page.evaluate(() => {
+        const viewport = document.documentElement.clientWidth;
+        const candidates = [
+          ...document.querySelectorAll<HTMLElement>(
+            'body.inner-page .editorial-content, body.inner-page .faq-content, body.inner-page .book-summary, body.inner-page .toc-section, body.inner-page .related-editions'
+          )
+        ];
+        const visible = candidates.filter((element) => element.getClientRects().length > 0);
+        return {
+          viewport,
+          documentWidth: document.documentElement.scrollWidth,
+          boxes: visible.map((element) => {
+            const rect = element.getBoundingClientRect();
+            return {
+              left: rect.left,
+              right: rect.right,
+              clientWidth: element.clientWidth,
+              scrollWidth: element.scrollWidth
+            };
+          })
+        };
+      });
+
+      expect(metrics.documentWidth, `Document overflow at ${width}px on ${route}`).toBeLessThanOrEqual(width + 1);
+      for (const box of metrics.boxes) {
+        expect(box.left, `Content crossed the left gutter at ${width}px on ${route}`).toBeGreaterThanOrEqual(0);
+        expect(box.right, `Content crossed the right gutter at ${width}px on ${route}`).toBeLessThanOrEqual(metrics.viewport + 1);
+        expect(box.scrollWidth, `Text container overflows at ${width}px on ${route}`).toBeLessThanOrEqual(box.clientWidth + 1);
+      }
+    }
+  }
+});
