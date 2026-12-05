@@ -47,6 +47,11 @@ test('published edition renders the complete PDF with PDF.js canvas controls', a
   await expect(reader.locator('[data-pdf-total]')).not.toHaveText('—');
   await expect(reader.locator('[data-pdf-next]')).toBeEnabled();
   await expect(reader.locator('[data-pdf-zoom-in]')).toBeEnabled();
+  await reader.locator('[data-pdf-next]').click();
+  await expect(reader.locator('[data-pdf-page]')).toHaveValue('2');
+  await expect(reader.locator('[data-pdf-previous]')).toBeEnabled();
+  await reader.locator('[data-pdf-zoom-in]').click();
+  await expect(reader.locator('[data-pdf-zoom-label]')).toHaveText('120%');
   await expect(page.getByRole('link', { name: 'Read book online' })).toHaveCount(0);
   const readerCopy = page.locator('.reader-summary');
   await expect(readerCopy).toContainText('Navigate pages and adjust the zoom without leaving this page.');
