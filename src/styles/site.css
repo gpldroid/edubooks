@@ -522,3 +522,168 @@ body.inner-page .reader-actions > a { min-width: 0; flex: 1 1 190px; white-space
   body.inner-page .editorial-content h2,
   body.inner-page .faq-content h2 { letter-spacing: -.01em; }
 }
+
+
+/* Final mobile typography and layout normalization.
+   Keep homepage typography untouched; scope editorial type refinements to inner pages. */
+@media screen and (max-width: 760px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-width: 320px;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .container,
+  .nav-wrap {
+    width: calc(100% - 32px);
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .site-header,
+  .nav-wrap,
+  .site-footer,
+  main {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero-grid,
+  .intro-grid,
+  .principles-wrap,
+  .newsletter-wrap,
+  .book-feature-grid,
+  .book-feature-grid--reverse,
+  .practice-heading {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .category-grid,
+  .practice-card-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.inner-page {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  body.inner-page .page-hero h1 {
+    max-width: 100%;
+    font-size: clamp(1.8rem, 7.2vw, 2.55rem);
+    line-height: 1.16;
+    letter-spacing: -.03em;
+    overflow-wrap: break-word;
+  }
+
+  body.inner-page .page-hero p {
+    max-width: 100%;
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  body.inner-page .content-section h2,
+  body.inner-page .editorial-content h2,
+  body.inner-page .faq-content h2 {
+    font-size: clamp(1.2rem, 5vw, 1.55rem);
+    line-height: 1.32;
+    letter-spacing: -.02em;
+  }
+
+  body.inner-page .editorial-content,
+  body.inner-page .faq-content {
+    width: 100%;
+    max-width: 100%;
+    font-size: 1rem;
+    line-height: 1.78;
+  }
+
+  body.inner-page .editorial-content p,
+  body.inner-page .editorial-content li,
+  body.inner-page .faq-content p,
+  body.inner-page .faq-content li,
+  body.inner-page .content-section .content-narrow p,
+  body.inner-page .content-section .content-narrow li {
+    font-size: 1rem;
+    line-height: 1.78;
+  }
+
+  body.inner-page .editorial-content ul,
+  body.inner-page .editorial-content ol,
+  body.inner-page .content-section .content-narrow ul,
+  body.inner-page .content-section .content-narrow ol {
+    padding-inline-start: 1.25rem;
+  }
+
+  body.inner-page .editorial-contact-panel {
+    padding: clamp(16px, 5vw, 22px);
+  }
+
+  body.inner-page .book-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.inner-page .book-summary,
+  body.inner-page .book-facts,
+  body.inner-page .toc-section,
+  body.inner-page .reader-actions {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body.inner-page .book-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.inner-page .reader-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.inner-page .reader-actions > a {
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  body.inner-page .editorial-content table,
+  body.inner-page .faq-content table,
+  body.inner-page .content-section table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .site-footer .social-icons {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .site-footer .footer-links {
+    gap: 8px 16px;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .container,
+  .nav-wrap {
+    width: calc(100% - 28px);
+  }
+
+  body.inner-page .book-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.inner-page .editorial-content h2,
+  body.inner-page .faq-content h2 {
+    letter-spacing: -.01em;
+  }
+}
