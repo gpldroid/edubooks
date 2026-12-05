@@ -225,3 +225,42 @@ test('book detail typography, metadata and reading actions fit narrow phone widt
     await expect(page.locator('.book-summary .description')).toBeVisible();
   }
 });
+
+
+test('mobile typography rules remain active and content stays within narrow screens', async ({ page }) => {
+  for (const width of [320, 360, 390, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/edubooks/about/');
+    const metrics = await page.evaluate(() => {
+      const body = getComputedStyle(document.body);
+      const content = document.querySelector<HTMLElement>('.editorial-content');
+      const heading = content?.querySelector('h2');
+      const paragraph = content?.querySelector('p');
+      if (!content || !heading || !paragraph) throw new Error('Editorial typography targets are missing');
+      return {
+        bodyFontSize: body.fontSize,
+        contentFontSize: getComputedStyle(content).fontSize,
+        headingFontSize: getComputedStyle(heading).fontSize,
+        paragraphLineHeight: getComputedStyle(paragraph).lineHeight,
+        contentWidth: content.getBoundingClientRect().width,
+        viewportWidth: document.documentElement.clientWidth,
+        documentWidth: document.documentElement.scrollWidth
+      };
+    });
+    expect(metrics.bodyFontSize).toBe('16px');
+    expect(metrics.contentFontSize).toBe('16px');
+    expect(Number.parseFloat(metrics.headingFontSize)).toBeGreaterThanOrEqual(19);
+    expect(Number.parseFloat(metrics.headingFontSize)).toBeLessThanOrEqual(25);
+    expect(Number.parseFloat(metrics.paragraphLineHeight)).toBeGreaterThan(27);
+    expect(metrics.contentWidth).toBeLessThanOrEqual(metrics.viewportWidth);
+    expect(metrics.documentWidth).toBeLessThanOrEqual(metrics.viewportWidth + 1);
+  }
+});
+
+test('DM Sans stylesheet is enabled directly instead of relying on a print-media onload swap', async ({ page }) => {
+  await page.goto('/edubooks/');
+  const fontStylesheet = page.locator('link[rel="stylesheet"][href*="fonts.googleapis.com/css2?family=DM+Sans"]');
+  await expect(fontStylesheet).toHaveCount(1);
+  await expect(fontStylesheet).toHaveAttribute('media', /^(all)?$/);
+  await expect(fontStylesheet).not.toHaveAttribute('onload', /this\.media/);
+});
