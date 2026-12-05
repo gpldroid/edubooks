@@ -1,8 +1,7 @@
 import type { APIRoute } from 'astro';
 import { books } from '../data/catalog';
 
-const siteOrigin = 'https://gpldroid.github.io';
-const siteBase = new URL(import.meta.env.BASE_URL, siteOrigin);
+const siteBase = new URL(import.meta.env.BASE_URL, Astro.site ?? 'https://gpldroid.github.io');
 const staticPaths = ['', 'books/', 'about/', 'faq/', 'privacy/', 'terms/', 'contact/'] as const;
 
 function escapeXml(value: string): string {
