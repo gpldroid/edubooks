@@ -3,9 +3,8 @@ interface Props {
   url: string;
 }
 const { url } = Astro.props;
-const embeddedUrl = url + '#toolbar=1&navpanes=0&view=FitH';
 ---
-<section class="online-pdf-reader" aria-label="Online PDF reader">
+<section class="online-pdf-reader" aria-label="Online PDF reader" data-pdf-url={url}>
   <header class="reader-toolbar">
     <div class="reader-brand">
       <span class="reader-file-icon" aria-hidden="true">PDF</span>
@@ -14,17 +13,190 @@ const embeddedUrl = url + '#toolbar=1&navpanes=0&view=FitH';
         <span data-en="Read and browse the complete book here" data-fr="Lisez et parcourez le livre complet ici" data-es="Lee y explora el libro completo aquí">Read and browse the complete book here</span>
       </div>
     </div>
-    <a class="reader-open" href="#pdf-reader-frame">
+    <a class="reader-open" href="#pdf-reader-canvas" aria-controls="pdf-reader-canvas">
       <span data-en="Read here" data-fr="Lire ici" data-es="Leer aquí">Read here</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span aria-hidden="true">↓</span>
     </a>
   </header>
-  <div class="reader-frame">
-    <iframe id="pdf-reader-frame" src={embeddedUrl} title="PDF book reader" loading="eager">
-      <p data-en="Your browser cannot display this PDF inline. Enable PDF viewing in your browser or use the Download PDF option below." data-fr="Votre navigateur ne peut pas afficher ce PDF ici. Activez l’affichage des PDF dans votre navigateur ou utilisez l’option de téléchargement ci-dessous." data-es="Tu navegador no puede mostrar este PDF aquí. Activa la visualización de PDF o utiliza la opción de descarga que aparece debajo.">Your browser cannot display this PDF inline. Enable PDF viewing in your browser or use the Download PDF option below.</p>
-    </iframe>
+
+  <div class="pdf-controls" aria-label="PDF navigation controls">
+    <div class="page-controls">
+      <button type="button" class="pdf-control" data-pdf-first disabled aria-label="First page" title="First page">|‹</button>
+      <button type="button" class="pdf-control" data-pdf-previous disabled aria-label="Previous page" title="Previous page">‹</button>
+      <label class="page-indicator">
+        <span class="sr-only" data-en="Page" data-fr="Page" data-es="Página">Page</span>
+        <input data-pdf-page type="number" min="1" value="1" inputmode="numeric" aria-label="Current page" disabled>
+        <span>/ <span data-pdf-total>—</span></span>
+      </label>
+      <button type="button" class="pdf-control" data-pdf-next disabled aria-label="Next page" title="Next page">›</button>
+      <button type="button" class="pdf-control" data-pdf-last disabled aria-label="Last page" title="Last page">›|</button>
+    </div>
+    <div class="zoom-controls">
+      <button type="button" class="pdf-control" data-pdf-zoom-out disabled aria-label="Zoom out" title="Zoom out">−</button>
+      <span data-pdf-zoom-label>100%</span>
+      <button type="button" class="pdf-control" data-pdf-zoom-in disabled aria-label="Zoom in" title="Zoom in">+</button>
+      <button type="button" class="pdf-control fit-control" data-pdf-fit disabled data-en="Fit width" data-fr="Ajuster à la largeur" data-es="Ajustar al ancho">Fit width</button>
+    </div>
+  </div>
+
+  <div class="reader-frame" id="pdf-reader-canvas" tabindex="-1">
+    <div class="reader-loading" data-pdf-status role="status" aria-live="polite">
+      <span class="reader-spinner" aria-hidden="true"></span>
+      <span data-en="Loading PDF…" data-fr="Chargement du PDF…" data-es="Cargando PDF…">Loading PDF…</span>
+    </div>
+    <div class="pdf-page-wrap" data-pdf-page-wrap hidden>
+      <canvas data-pdf-canvas aria-label="Rendered PDF page"></canvas>
+    </div>
+    <div class="reader-error" data-pdf-error hidden role="alert">
+      <strong data-en="The PDF could not be displayed." data-fr="Le PDF n’a pas pu être affiché." data-es="No se pudo mostrar el PDF.">The PDF could not be displayed.</strong>
+      <p data-en="Check your connection and try again, or open the PDF file directly." data-fr="Vérifiez votre connexion et réessayez, ou ouvrez directement le fichier PDF." data-es="Comprueba tu conexión e inténtalo de nuevo, o abre el archivo PDF directamente.">Check your connection and try again, or open the PDF file directly.</p>
+      <a data-pdf-fallback href={url} target="_blank" rel="noopener noreferrer" data-en="Open PDF file" data-fr="Ouvrir le fichier PDF" data-es="Abrir archivo PDF">Open PDF file</a>
+    </div>
+  </div>
+  <div class="reader-footer">
+    <span data-pdf-page-caption data-en="Page 1" data-fr="Page 1" data-es="Página 1">Page 1</span>
+    <span data-en="Rendered with PDF.js" data-fr="Affiché avec PDF.js" data-es="Renderizado con PDF.js">Rendered with PDF.js</span>
   </div>
 </section>
+
+<script is:inline type="module">
+  const reader = document.querySelector('.online-pdf-reader[data-pdf-url]');
+  if (reader && !reader.dataset.initialized) {
+    reader.dataset.initialized = 'true';
+
+    const pdfUrl = reader.dataset.pdfUrl;
+    const canvas = reader.querySelector('[data-pdf-canvas]');
+    const pageWrap = reader.querySelector('[data-pdf-page-wrap]');
+    const status = reader.querySelector('[data-pdf-status]');
+    const errorPanel = reader.querySelector('[data-pdf-error]');
+    const pageInput = reader.querySelector('[data-pdf-page]');
+    const totalLabel = reader.querySelector('[data-pdf-total]');
+    const zoomLabel = reader.querySelector('[data-pdf-zoom-label]');
+    const pageCaption = reader.querySelector('[data-pdf-page-caption]');
+    const controls = [...reader.querySelectorAll('.pdf-control')];
+
+    const labels = {
+      loading: { en: 'Loading PDF…', fr: 'Chargement du PDF…', es: 'Cargando PDF…' },
+      page: { en: 'Page', fr: 'Page', es: 'Página' },
+      failed: { en: 'The PDF could not be displayed.', fr: 'Le PDF n’a pas pu être affiché.', es: 'No se pudo mostrar el PDF.' }
+    };
+    const currentLanguage = () => document.documentElement.lang?.slice(0, 2) || document.documentElement.dataset.language || 'en';
+    let pdfDocument;
+    let currentPage = 1;
+    let zoom = 1;
+    let renderTask;
+    let renderSequence = 0;
+    let baseScale = 1;
+
+    const setStatus = (message) => {
+      const language = currentLanguage();
+      status.querySelector('span:last-child').textContent = message || labels.loading[language] || labels.loading.en;
+    };
+    const updateControls = () => {
+      pageInput.value = String(currentPage);
+      pageInput.max = String(pdfDocument.numPages);
+      totalLabel.textContent = String(pdfDocument.numPages);
+      zoomLabel.textContent = Math.round(zoom * 100) + '%';
+      pageCaption.textContent = (labels.page[currentLanguage()] || labels.page.en) + ' ' + currentPage;
+      reader.querySelector('[data-pdf-first]').disabled = currentPage <= 1;
+      reader.querySelector('[data-pdf-previous]').disabled = currentPage <= 1;
+      reader.querySelector('[data-pdf-next]').disabled = currentPage >= pdfDocument.numPages;
+      reader.querySelector('[data-pdf-last]').disabled = currentPage >= pdfDocument.numPages;
+      reader.querySelector('[data-pdf-zoom-out]').disabled = zoom <= 0.6;
+      reader.querySelector('[data-pdf-zoom-in]').disabled = zoom >= 2.4;
+      reader.querySelector('[data-pdf-fit]').disabled = false;
+      pageInput.disabled = false;
+    };
+
+    const renderCurrentPage = async () => {
+      if (!pdfDocument) return;
+      const sequence = ++renderSequence;
+      if (renderTask) {
+        try { renderTask.cancel(); } catch {}
+      }
+
+      try {
+        const page = await pdfDocument.getPage(currentPage);
+        if (sequence !== renderSequence) return;
+        const baseViewport = page.getViewport({ scale: 1 });
+        const availableWidth = Math.max(240, pageWrap.clientWidth - 32);
+        baseScale = Math.min(1.8, availableWidth / baseViewport.width);
+        const viewport = page.getViewport({ scale: baseScale * zoom });
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.ceil(viewport.width * pixelRatio);
+        canvas.height = Math.ceil(viewport.height * pixelRatio);
+        canvas.style.width = Math.ceil(viewport.width) + 'px';
+        canvas.style.height = Math.ceil(viewport.height) + 'px';
+
+        const context = canvas.getContext('2d', { alpha: false });
+        renderTask = page.render({
+          canvasContext: context,
+          viewport,
+          transform: pixelRatio === 1 ? null : [pixelRatio, 0, 0, pixelRatio, 0, 0]
+        });
+        await renderTask.promise;
+        if (sequence !== renderSequence) return;
+        status.hidden = true;
+        errorPanel.hidden = true;
+        pageWrap.hidden = false;
+        updateControls();
+      } catch (error) {
+        if (error?.name === 'RenderingCancelledException') return;
+        if (sequence !== renderSequence) return;
+        console.error('EduBooks PDF.js rendering error:', error);
+        status.hidden = true;
+        pageWrap.hidden = true;
+        errorPanel.hidden = false;
+      }
+    };
+
+    const goToPage = (page) => {
+      if (!pdfDocument) return;
+      currentPage = Math.min(pdfDocument.numPages, Math.max(1, Number(page) || 1));
+      pageWrap.hidden = false;
+      status.hidden = false;
+      errorPanel.hidden = true;
+      setStatus();
+      renderCurrentPage();
+    };
+
+    reader.querySelector('[data-pdf-first]').addEventListener('click', () => goToPage(1));
+    reader.querySelector('[data-pdf-previous]').addEventListener('click', () => goToPage(currentPage - 1));
+    reader.querySelector('[data-pdf-next]').addEventListener('click', () => goToPage(currentPage + 1));
+    reader.querySelector('[data-pdf-last]').addEventListener('click', () => goToPage(pdfDocument?.numPages || 1));
+    reader.querySelector('[data-pdf-zoom-out]').addEventListener('click', () => { zoom = Math.max(0.6, Math.round((zoom - 0.2) * 10) / 10); goToPage(currentPage); });
+    reader.querySelector('[data-pdf-zoom-in]').addEventListener('click', () => { zoom = Math.min(2.4, Math.round((zoom + 0.2) * 10) / 10); goToPage(currentPage); });
+    reader.querySelector('[data-pdf-fit]').addEventListener('click', () => { zoom = 1; goToPage(currentPage); });
+    pageInput.addEventListener('change', () => goToPage(pageInput.value));
+    pageInput.addEventListener('keydown', (event) => { if (event.key === 'Enter') { goToPage(pageInput.value); pageInput.blur(); } });
+
+    try {
+      setStatus();
+      const pdfjsLib = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+      pdfDocument = await pdfjsLib.getDocument({ url: pdfUrl }).promise;
+      controls.forEach((control) => { control.disabled = false; });
+      totalLabel.textContent = String(pdfDocument.numPages);
+      pageInput.max = String(pdfDocument.numPages);
+      await renderCurrentPage();
+
+      if ('ResizeObserver' in window) {
+        let resizeTimer;
+        const observer = new ResizeObserver(() => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => renderCurrentPage(), 120);
+        });
+        observer.observe(pageWrap);
+      }
+    } catch (error) {
+      console.error('EduBooks PDF.js loading error:', error);
+      status.hidden = true;
+      errorPanel.hidden = false;
+      controls.forEach((control) => { control.disabled = true; });
+    }
+  }
+</script>
+
 <style>
   .online-pdf-reader{overflow:hidden;margin-top:24px;border:1px solid #dce6e4;border-radius:15px;background:#fff;box-shadow:0 14px 34px rgb(24 52 82 / 9%)}
   .reader-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 16px;background:#183452;color:#fff}
@@ -34,12 +206,32 @@ const embeddedUrl = url + '#toolbar=1&navpanes=0&view=FitH';
   .reader-brand strong{font-size:13px;line-height:1.3}
   .reader-brand>div>span{color:#c8d8e2;font-size:11px}
   .reader-open{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;min-height:38px;padding:8px 15px;border-radius:8px;background:#fff;color:#183452;font-size:12px;font-weight:900;text-decoration:none;transition:transform .18s ease,background .18s ease}
-  .reader-open svg{width:15px;height:15px}
   .reader-open:hover{transform:translateY(-1px);background:#e9f3f0}
   .reader-open:focus-visible{outline:3px solid #9ed3ca;outline-offset:3px}
-  .reader-frame{position:relative;height:min(78vh,820px);min-height:520px;background:#e8edf0}
-  .reader-frame iframe{display:block;width:100%;height:100%;border:0;background:#e8edf0}
-  #pdf-reader-frame:focus{outline:3px solid #388b82;outline-offset:-3px}
-  @media(max-width:600px){.reader-toolbar{padding:11px 12px}.reader-frame{height:68vh;min-height:420px}.reader-brand>div>span{font-size:10px}.reader-open{min-height:36px;padding:7px 12px}}
-  @media(prefers-reduced-motion:reduce){.reader-open{transition:none}.reader-open:hover{transform:none}}
+  .pdf-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;background:#f4f7f7;border-bottom:1px solid #dce6e4}
+  .page-controls,.zoom-controls{display:flex;align-items:center;gap:6px}
+  .pdf-control{display:grid;place-items:center;min-width:36px;min-height:36px;padding:5px 9px;border:1px solid #d6e0e0;border-radius:7px;background:#fff;color:#183452;font-size:16px;font-weight:800;cursor:pointer}
+  .pdf-control:hover:not(:disabled){background:#e6f1ee;border-color:#9cc9c0}
+  .pdf-control:focus-visible,.page-indicator input:focus-visible{outline:3px solid #388b82;outline-offset:2px}
+  .pdf-control:disabled{opacity:.4;cursor:not-allowed}
+  .fit-control{font-size:11px}
+  .page-indicator{display:flex;align-items:center;gap:6px;color:#40576b;font-size:12px;font-weight:700}
+  .page-indicator input{width:54px;min-height:34px;padding:5px;border:1px solid #d6e0e0;border-radius:6px;text-align:center;font:inherit;background:#fff;color:#183452}
+  .page-indicator input:disabled{opacity:.5}
+  [data-pdf-zoom-label]{min-width:44px;text-align:center;color:#40576b;font-size:11px;font-weight:800}
+  .reader-frame{position:relative;min-height:520px;height:min(78vh,900px);overflow:auto;background:#e8edf0;scrollbar-gutter:stable}
+  .reader-loading{display:flex;align-items:center;justify-content:center;gap:12px;min-height:520px;color:#40576b;font-size:13px;font-weight:700}
+  .reader-spinner{width:22px;height:22px;border:3px solid #c7d6d5;border-top-color:#388b82;border-radius:50%;animation:pdf-spin .8s linear infinite}
+  @keyframes pdf-spin{to{transform:rotate(360deg)}}
+  .pdf-page-wrap{min-height:100%;display:flex;justify-content:center;align-items:flex-start;padding:18px 12px}
+  .pdf-page-wrap[hidden],.reader-loading[hidden],.reader-error[hidden]{display:none}
+  .pdf-page-wrap canvas{display:block;max-width:100%;height:auto;box-shadow:0 5px 22px rgb(15 35 50 / 18%);background:#fff}
+  .reader-error{display:grid;justify-items:center;align-content:center;gap:10px;min-height:520px;padding:28px;text-align:center;color:#40576b}
+  .reader-error strong{color:#183452;font-size:15px}
+  .reader-error p{max-width:440px;margin:0;font-size:13px;line-height:1.7}
+  .reader-error a{padding:9px 14px;border-radius:7px;background:#183452;color:#fff;text-decoration:none;font-size:12px;font-weight:800}
+  .reader-footer{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;color:#71808c;font-size:10px;background:#fff}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media(max-width:600px){.reader-toolbar{padding:11px 12px}.pdf-controls{align-items:flex-start;gap:8px;padding:9px}.page-controls,.zoom-controls{gap:4px}.pdf-control{min-width:32px;min-height:34px;padding:4px 7px}.fit-control{font-size:10px}.reader-frame{height:68vh;min-height:420px}.reader-loading,.reader-error{min-height:420px}.reader-brand>div>span{font-size:10px}.reader-open{min-height:36px;padding:7px 12px}.pdf-page-wrap{padding:10px 4px}}
+  @media(prefers-reduced-motion:reduce){.reader-open{transition:none}.reader-open:hover{transform:none}.reader-spinner{animation:none}}
 </style>
