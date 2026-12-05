@@ -28,7 +28,7 @@ test('library search and category controls remain usable with published editions
   await expect(page.locator('.book-card')).toHaveCount(9);
 });
 
-test('published edition renders the complete PDF with PDF.js canvas controls', async ({ page }) => {
+test('published edition loads PDF only after Read here is clicked', async ({ page }) => {
   await page.goto('/edubooks/books/language-foundations-en/');
   await expect(page.getByRole('heading', { name: 'Language Foundations' })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index/);
@@ -36,12 +36,15 @@ test('published edition renders the complete PDF with PDF.js canvas controls', a
   await expect(page.locator('.edition-switch a')).toHaveCount(3);
   await expect(page.locator('.book-summary h2')).toContainText('About this book');
   await expect(page.locator('.toc-section h2')).toContainText('Table of contents');
+  expect(await page.locator('.detail-cover').evaluate((cover) => Boolean(cover.parentElement?.querySelector('.toc-section')))).toBe(true);
   const reader = page.locator('.online-pdf-reader');
   await expect(reader).toBeVisible();
-  await expect(reader.locator('.reader-brand strong')).toHaveText('PDF Reader Online');
+  await expect(reader.locator('[data-reader-content]')).toBeHidden();
+  await expect(reader.locator('canvas')).toHaveCount(0);
   await expect(reader).toHaveAttribute('data-pdf-url', /language-foundations-en\.pdf$/);
   await expect(reader.locator('iframe')).toHaveCount(0);
-  await expect(reader.getByRole('link', { name: 'Read here' })).toHaveAttribute('href', '#pdf-reader-canvas');
+  await reader.getByRole('button', { name: 'Read here' }).click();
+  await expect(reader.locator('[data-reader-content]')).toBeVisible();
   await expect(reader.locator('canvas')).toBeVisible({ timeout: 30000 });
   await expect(reader.locator('[data-pdf-page]')).toHaveValue('1');
   await expect(reader.locator('[data-pdf-total]')).not.toHaveText('—');
@@ -53,30 +56,19 @@ test('published edition renders the complete PDF with PDF.js canvas controls', a
   await reader.locator('[data-pdf-zoom-in]').click();
   await expect(reader.locator('[data-pdf-zoom-label]')).toHaveText('120%');
   await expect(page.getByRole('link', { name: 'Read book online' })).toHaveCount(0);
-  const readerCopy = page.locator('.reader-summary');
-  await expect(readerCopy).toContainText('Navigate pages and adjust the zoom without leaving this page.');
-  expect(await reader.evaluate((element) => {
-    const copy = element.parentElement?.querySelector('.reader-summary');
-    return Boolean(copy && (element.compareDocumentPosition(copy) & Node.DOCUMENT_POSITION_FOLLOWING));
-  })).toBe(true);
   await expect(page.getByRole('link', { name: 'Download PDF' })).toHaveAttribute('href', /books\/language-foundations-en\/download\/$/);
   await expect(page.locator('.pdf-preview-dialog, [data-pdf-frame]')).toHaveCount(0);
   await expect(page.locator('.related-editions a')).toHaveCount(2);
 });
 
-test('French PDF reader shows its explanation below the embedded reader and removes the old link', async ({ page }) => {
+test('French Read here button opens the deferred PDF reader', async ({ page }) => {
   await page.goto('/edubooks/books/english-starter-a1-fr/');
   await page.locator('[data-lang-toggle]').click();
   await page.locator('[data-set-lang="fr"]').click();
   const reader = page.locator('.online-pdf-reader');
-  const copy = page.locator('.reader-summary');
-  await expect(reader.locator('.reader-brand strong')).toHaveText('Lecteur PDF en ligne');
-  await expect(reader.getByRole('link', { name: 'Lire ici' })).toHaveAttribute('href', '#pdf-reader-canvas');
-  await expect(copy).toHaveText('Lisez le livre publié complet avec le lecteur PDF.js. Parcourez les pages et ajustez le zoom sans quitter cette page.');
-  expect(await reader.evaluate((element) => {
-    const summary = element.parentElement?.querySelector('.reader-summary');
-    return Boolean(summary && (element.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING));
-  })).toBe(true);
+  await expect(reader.locator('[data-reader-content]')).toBeHidden();
+  await reader.getByRole('button', { name: 'Lire ici' }).click();
+  await expect(reader.locator('[data-reader-content]')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Lire le livre en ligne' })).toHaveCount(0);
 });
 
