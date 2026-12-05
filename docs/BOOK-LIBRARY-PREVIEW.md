@@ -1,50 +1,46 @@
-# Book library and on-demand PDF preview
+# Book library and PDF.js reader
 
-The EduBooks library is a static Astro catalogue containing nine free language editions. Each published book has a dedicated page with a description, cover, edition selector, table of contents, an on-demand PDF sample dialog and a separate complete-PDF download action.
-
-## Current collection
-
-- Language Foundations — English, French and Spanish.
-- Essential Vocabulary — English, French and Spanish.
+The EduBooks library is a static Astro catalogue. Each published book has a dedicated page with its description, cover, language selector, table of contents, an in-page PDF.js reader for the complete published PDF, and a separate complete-PDF download action.
 
 ## Reader journey
 
 1. Open the [book library](https://gpldroid.github.io/edubooks/books/).
 2. Search by title, language or learning topic.
-3. Open a book edition.
-4. Select **Preview PDF**. A large modal dialog opens over the current page.
-5. Read the sample in the browser's built-in PDF viewer. If the browser does not render PDFs in an iframe, use the dialog's open-in-new-tab or download-sample fallback.
-6. Close the dialog to return to the same book page, or select **Download PDF** to obtain the complete book.
+3. Open a published book edition.
+4. The complete PDF loads in the PDF.js reader on the same page.
+5. Use the reader controls to navigate to the first, previous, next or last page, enter a page number, zoom in or out, or fit the page to the reader width.
+6. Select **Download PDF** to download the complete book.
 
-## Preview behavior and implementation
+## PDF.js implementation
 
-- The dialog is part of the book detail page; there is no separate reader route or automatic PDF preview download.
-- The iframe is rendered without a PDF source initially. The sample URL is assigned only in response to the visitor activating **Preview PDF**.
-- The dialog uses the native HTML `<dialog>` element and `showModal()`, providing a modal interaction and a backdrop.
-- On close, the iframe `src` and fallback link destinations are cleared so the embedded PDF session is unloaded.
-- The dialog can be closed with its close control, the browser's native Escape behavior, or by activating the backdrop.
-- The dialog is responsive: large on desktop and full-screen on compact mobile screens.
-- The complete-book download remains a separate route and is not replaced by the sample preview.
-- PDF toolbar features such as zoom, page navigation, print and download depend on the visitor's browser PDF viewer. The fallback links provide an alternate way to open or save the sample.
-
-This is a browser-native PDF preview, not a custom PDF.js renderer. Browser and platform PDF support can vary; the fallback links are therefore part of the expected reader experience.
+- Reader component: `src/components/books/OnlinePdfReader.astro`.
+- Book detail integration: `src/components/books/BookPreview.astro`.
+- The reader receives a static PDF URL through its `url` prop and exposes it as `data-pdf-url`.
+- PDF.js renders the selected page into an HTML `canvas`; the viewer does not use an `iframe` or depend on the browser's native PDF plugin.
+- PDF.js version `4.10.38` and its matching module worker are loaded from jsDelivr. The version is pinned so the main module and worker remain compatible.
+- The document PDF remains a static asset generated into `public/books/`; GitHub Pages uses the `/edubooks/` base path, while root-hosted deployments reuse the canonical GitHub Pages PDF asset URL.
+- The viewer sizes the page to the available reader width, caps device-pixel rendering for memory use, and rerenders on container resize.
+- If the PDF.js module, worker or document cannot load, the reader displays an error state and a direct PDF link as a fallback.
+- The complete-book download remains a separate route and is not replaced by the reader.
 
 ## Catalogue and assets
 
 - Catalogue: `src/data/catalog.ts`
 - Book cards: `src/components/books/BookCard.astro`
-- Book detail, preview dialog and lifecycle: `src/components/books/BookPreview.astro`
+- Book detail and reader integration: `src/components/books/BookPreview.astro`
+- PDF.js reader and controls: `src/components/books/OnlinePdfReader.astro`
 - Detail route: `src/pages/books/[slug].astro`
 - Complete-book download route: `src/pages/books/[slug]/download.astro`
 - Covers: `public/covers/`
 - Sample PDFs: `public/previews/`
 - Complete PDFs: `public/books/`
+- PDF generation workflow: `.github/scripts/build_all_pdfs.sh`
 
-Each published edition must reference an existing cover, sample and complete PDF. Preview and full-download paths are separate and must respect the GitHub Pages `/edubooks` base path.
+Each published edition must reference an existing cover, sample and complete PDF. Preview and full-download paths are separate and must respect the GitHub Pages `/edubooks` base path. The reader currently displays the complete published PDF, not the sample PDF.
 
 ## Regression coverage
 
-The project regression suite checks that the preview dialog exists, that the iframe has no initial `src`, that the source is assigned on activation and that it is removed when the dialog closes. Playwright browser tests exercise the same-page open/close flow, verify the sample fallback links, and ensure the complete-book download remains available.
+The structural tests verify that the reader uses PDF.js and a canvas, exposes navigation and zoom controls, and contains no iframe. Playwright tests verify that a published PDF renders, page navigation advances the current page, zoom changes the scale, and the separate full-book download remains available.
 
 Run the project checks with:
 
@@ -57,10 +53,6 @@ npm run test:e2e
 ```
 
 The Playwright suite requires its configured browser installation and server setup.
-
-## Search and semantic discovery
-
-Book cards include localized titles and descriptions, category names, language identifiers and subject keywords in their searchable metadata. Page metadata should use a distinct title and description, relevant natural-language keywords, canonical URL and language alternates where appropriate. Internal links should connect the library, book detail pages, language variants and related titles.
 
 ## Editorial and accessibility status
 
