@@ -800,3 +800,88 @@ body.inner-page .reader-actions > a { min-width: 0; flex: 1 1 190px; white-space
     padding: 16px;
   }
 }
+
+
+/* Restore the EduBooks navy/teal palette and give mobile tab icons a clear,
+   layered 3D treatment without changing the desktop navigation. */
+@media (max-width: 760px) {
+  .mobile-tabbar a {
+    color: var(--eb-navy, #183452);
+    transition: color .18s ease, background .18s ease, transform .18s ease;
+  }
+  .mobile-tabbar a[aria-current="page"] {
+    color: var(--eb-teal, #388b82);
+    background: linear-gradient(180deg, #f0f7f5 0%, #e5f0ed 100%);
+  }
+  .mobile-tabbar a[aria-current="page"]::before {
+    background: var(--eb-teal, #388b82);
+    box-shadow: 0 2px 7px rgb(56 139 130 / 28%);
+  }
+  .mobile-tabbar .tab-icon-shell {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 31px;
+    perspective: 520px;
+  }
+  .mobile-tabbar .icon-3d {
+    box-sizing: border-box;
+    width: 26px;
+    height: 26px;
+    overflow: visible;
+    border: 1px solid #d5e2de;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #ffffff 0%, #e8f0ed 100%);
+    color: var(--eb-navy, #183452);
+    box-shadow:
+      0 3px 0 #b8c9c3,
+      0 6px 11px rgb(16 31 50 / 15%),
+      inset 0 1px 0 rgb(255 255 255 / 95%);
+    transform: perspective(520px) rotateX(13deg) rotateY(-5deg) translateZ(0);
+    transform-style: preserve-3d;
+    filter: none;
+    transition: transform .2s ease, box-shadow .2s ease, color .2s ease, background .2s ease, border-color .2s ease;
+  }
+  .mobile-tabbar .icon-3d svg {
+    width: 68%;
+    height: 68%;
+    transform: translateZ(3px);
+    filter: drop-shadow(0 1px 1px rgb(16 31 50 / 24%));
+  }
+  .mobile-tabbar a[aria-current="page"] .icon-3d {
+    border-color: #9bc9bf;
+    background: linear-gradient(145deg, #ffffff 0%, #dceee9 100%);
+    color: var(--eb-teal, #388b82);
+    box-shadow:
+      0 3px 0 #8db9af,
+      0 7px 13px rgb(24 52 82 / 17%),
+      inset 0 1px 0 rgb(255 255 255 / 95%);
+    transform: perspective(520px) rotateX(5deg) rotateY(0) translateY(-1px);
+  }
+  .mobile-tabbar a:active .icon-3d {
+    transform: perspective(520px) rotateX(0) translateY(2px) scale(.95);
+    box-shadow: 0 1px 0 #aebfb9, 0 2px 5px rgb(16 31 50 / 14%), inset 0 1px 0 #fff;
+  }
+  .mobile-tabbar a:focus-visible {
+    outline: 3px solid #70b9ae;
+    outline-offset: -2px;
+  }
+}
+@media (hover: hover) and (max-width: 760px) {
+  .mobile-tabbar a:hover .icon-3d {
+    transform: perspective(520px) rotateX(5deg) rotateY(0) translateY(-2px);
+    box-shadow: 0 5px 0 #b8c9c3, 0 9px 14px rgb(16 31 50 / 17%), inset 0 1px 0 #fff;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-tabbar a,
+  .mobile-tabbar .icon-3d {
+    transition: none !important;
+  }
+  .mobile-tabbar .icon-3d,
+  .mobile-tabbar a[aria-current="page"] .icon-3d,
+  .mobile-tabbar a:active .icon-3d,
+  .mobile-tabbar a:hover .icon-3d {
+    transform: none !important;
+  }
+}
