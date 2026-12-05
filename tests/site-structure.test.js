@@ -288,8 +288,8 @@ test('shared layout emits language-aware metadata and updates it when the visito
     'og:locale',
     'inLanguage:language',
     'data-default-language={language}',
-    'data-title-fr={titleFr ?? title}',
-    'data-title-es={titleEs ?? title}',
+    'data-title-fr={titleFr}',
+    'data-title-es={titleEs}',
     "document.documentElement.lang=lang",
     "meta[property=\"og:locale\"]",
     "schema.inLanguage=lang"
