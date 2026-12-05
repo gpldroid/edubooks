@@ -1,61 +1,52 @@
 # EduBooks — Current work register
 
-**Updated:** 2026-11-23  
-**Publication model:** Free website-only library with on-demand in-page PDF sample dialogs and direct full-PDF downloads.
+**Updated:** 2026-12-05  
+**Publication model:** Free website-only educational library with an on-page PDF.js reader, page-listening controls where supported, and direct full-PDF downloads.
 
 ## Published collection
 
 - [x] Language Foundations — EN / FR / ES.
 - [x] Essential Vocabulary — EN / FR / ES.
-- [x] Generate a complete PDF and a separate five-page sample for every edition.
-- [x] Publish all nine editions in the Astro catalogue, including English Starter A1 in EN / FR / ES.
-- [x] Provide edition-specific detail pages and language-switch links.
-- [x] Provide same-page PDF sample dialogs; load the sample only after activation and unload it on close.
-- [x] Keep complete-PDF downloads separate from sample previews.
-- [x] Provide fallback links to open or download the sample when embedded PDF rendering is unavailable.
-- [x] Remove sales, checkout and external-store flows from the public product experience.
-- [x] Update the homepage, library copy, README and project documentation to describe the free PDF experience.
-- [x] Align all nine authoritative manuscript publication notices with the live free website distribution model. These notices explicitly distinguish publication availability from human review or accessibility certification.
+- [x] English Starter A1 — EN / FR / ES.
+- [x] Generate a complete PDF and a separate sample PDF for every published edition.
+- [x] Register all nine editions in the Astro catalogue and provide edition-specific detail pages.
+- [x] Provide the PDF.js canvas reader and separate complete-PDF downloads.
+- [x] Provide a localized "Listen to book" entry point; playback remains user-initiated and depends on browser speech support.
+- [x] Preserve free website-only access; no checkout, payment or external-store delivery.
 
 ## Website quality and discoverability
 
-- [x] Refresh public page titles, descriptions and keyword metadata.
-- [x] Connect book pages through language variants and contextual internal links.
-- [x] Filter empty learning categories from the visible library navigation.
-- [x] Remove decorative numbering and catalogue-count badges from cards and page sections.
-- [x] Align shared typography across informational, library, book and download pages.
-- [x] Document the native HTML dialog, lazy iframe assignment, cleanup behavior and browser PDF support limitations.
-- [ ] Verify every internal URL, canonical URL, hreflang alternate and PDF path after the latest production deployment.
-- [ ] Review search snippets and structured data in search-engine tools after recrawl.
+- [x] Build sitemap URLs from the configured Astro site origin and base path rather than a hard-coded production hostname.
+- [x] Add edition-language-aware HTML lang, Open Graph locale, page titles/descriptions and WebPage structured data.
+- [x] Pass localized title and description metadata from each book edition into the shared layout.
+- [ ] Verify canonical URLs, hreflang alternates, sitemap URLs and all PDF paths on the deployed site for each supported host.
+- [ ] Review search snippets and structured data after search-engine recrawl.
+
+## Documentation and rights governance
+
+- [x] Reconcile the project handover with the current three-title, nine-edition catalogue and PDF.js reader.
+- [x] Create a central editorial review register covering the nine current editions and future titles.
+- [x] Add a reusable per-edition review record template and independent review gates for each language edition.
+- [x] Separate current website publication state from human review, rights and accessibility status.
+- [x] Scope historical rights confirmations to the exact six manuscripts/covers they covered; identify English Starter A1 as requiring separate evidence.
+- [ ] Complete itemized rights/source checks for all published editions and assets.
+- [ ] Capture exact PDF font package/version and licence evidence for each final build.
+- [ ] Complete human editorial, language and pedagogical reviews and record evidence for every edition.
+- [ ] Complete accessibility assessment and manual screen-reader checks for each edition and reader experience.
+- [ ] Correct findings, regenerate affected PDFs/samples and update the edition records.
 
 ## Release validation
 
-- [x] Add regression coverage for initial no-source state, user-triggered preview loading and source cleanup on close.
-- [x] Add Playwright coverage for same-page dialog open/close, preview fallback links and the separate full-book download.
 - [ ] Confirm all required GitHub Actions checks pass for the final pull-request head.
-- [ ] Merge the approved change and verify the GitHub Pages deployment succeeds.
-- [ ] Smoke-test the live preview and complete-book downloads on desktop and mobile browsers.
+- [ ] Merge the approved change and verify the production deployment succeeds.
+- [ ] Smoke-test the sitemap, canonical/alternate metadata, reader, page listening and complete PDF downloads on desktop and mobile.
+- [ ] Record source commit, build run, output checksums and live URL verification for each release.
 
-## Publisher-led human review
+## Future titles and ongoing maintenance
 
-- [ ] Complete human editorial and language review for each of the nine editions.
-- [ ] Record the reviewer, date, scope and findings for every edition.
-- [ ] Complete the publisher's accessibility assessment for each PDF and the reading experience.
-- [ ] Record the actual accessibility scope and findings; do not claim PDF/UA or screen-reader conformance without evidence.
-- [ ] Correct any content, pagination, navigation or accessibility issues found and regenerate affected PDFs.
-- [ ] Add public review statements only after the publisher has completed and confirmed them.
-
-## Next content-development phase
-
-- [ ] Build a unit-by-unit enhancement plan for Language Foundations and Essential Vocabulary without silently changing their learning-level promises.
-- [ ] Prioritize practical examples, natural dialogues, differentiated exercises, answer explanations and review activities.
-- [ ] Apply content changes consistently across English, French and Spanish as independently localized editions, not literal translations.
-- [ ] Run a complete answer-key reconciliation and qualified human review after each content revision.
-- [ ] Prepare the next title only after the publisher confirms the first collection's content and review priorities.
-
-## Ongoing maintenance
-
-- [ ] Keep source manuscripts, catalogue metadata, cover assets, sample PDFs and full PDFs synchronized.
-- [ ] Verify the live website and all nine PDF downloads after each release.
-- [ ] Preserve the free website-only model; do not restore Gumroad, PayPal or paid distribution.
-- [ ] Preserve the English, French and Spanish language scope unless the publisher changes it.
+- [ ] Create a separate review record for every language edition of each new title before editorial review begins.
+- [ ] Add new catalogue entries as drafts first; keep draft pages noindex and without public preview/download files.
+- [ ] Complete independent editorial, language, pedagogical, rights, PDF and accessibility gates for each edition.
+- [ ] Reconcile every closed-answer exercise with its answer key after each content revision.
+- [ ] Keep source manuscripts, catalogue metadata, covers, samples and full PDFs synchronized.
+- [ ] Preserve the English, French and Spanish publication scope unless the publisher changes it.
