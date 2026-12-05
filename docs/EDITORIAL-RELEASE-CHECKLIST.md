@@ -1,6 +1,6 @@
 # Editorial, Accessibility and Ongoing Quality Checklist
 
-Complete this checklist separately for each of the six editions. The six current PDFs are already published as free website downloads. This checklist records the publisher's ongoing human editorial, pedagogical, rights and accessibility review; it does not imply that those reviews or certifications have already been completed. Record evidence for every completed item. If a critical defect is found, correct the source and regenerate the affected PDF and sample.
+Complete this checklist separately for every language edition of every title, including future additions. The current catalogue contains nine published editions across three titles. Existing website publication does not mean that human review or certification is complete. This checklist records the publisher's ongoing human editorial, pedagogical, rights and accessibility review; it does not imply that those reviews or certifications have already been completed. Record evidence for every completed item. If a critical defect is found, correct the source and regenerate the affected PDF and sample.
 
 ## Edition identity
 - [ ] Correct book title and target language (EN, FR or ES).
@@ -78,4 +78,4 @@ Complete this checklist separately for each of the six editions. The six current
 - Owner authorization / date:
 - Deployment run / publication date:
 
-**Do not describe human review or accessibility certification as complete while its evidence is missing.** The six existing public editions remain available as free PDFs while the publisher completes this review. If a serious error or accessibility barrier is identified, record the affected edition and corrective action.
+**Do not describe human review or accessibility certification as complete while its evidence is missing.** The nine existing public editions remain available as free PDFs while the publisher completes this review. If a serious error or accessibility barrier is identified, record the affected edition and corrective action.
