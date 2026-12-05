@@ -3,23 +3,26 @@ import '../styles/legacy.css';
 import '../styles/site.css';
 import MobileTabBar from '../components/navigation/MobileTabBar.astro';
 import ScrollControls from '../components/ui/ScrollControls.astro';
-interface Props { title?: string; titleAr?: string; description?: string; descriptionAr?: string; keywords?: string; robots?: string; alternates?: { lang: string; href: string }[]; }
-const { title = 'EduBooks — Learn. Practice. Grow.', description = 'Practical digital learning resources for every stage of the learning journey.', robots = 'index, follow, max-image-preview:large', alternates = [] } = Astro.props;
+interface Props { title?: string; titleFr?: string; titleEs?: string; description?: string; descriptionFr?: string; descriptionEs?: string; language?: 'en' | 'fr' | 'es'; keywords?: string; robots?: string; alternates?: { lang: string; href: string }[]; }
+const { title = 'EduBooks — Learn. Practice. Grow.', titleFr, titleEs, description = 'Practical digital learning resources for every stage of the learning journey.', descriptionFr, descriptionEs, language = 'en', robots = 'index, follow, max-image-preview:large', alternates = [] } = Astro.props;
+const localizedTitle = language === 'fr' ? (titleFr ?? title) : language === 'es' ? (titleEs ?? title) : title;
+const localizedDescription = language === 'fr' ? (descriptionFr ?? description) : language === 'es' ? (descriptionEs ?? description) : description;
+const locale = language === 'fr' ? 'fr_FR' : language === 'es' ? 'es_ES' : 'en_US';
 const base = import.meta.env.BASE_URL;
 const canonicalPath = Astro.url.pathname.startsWith(base) ? Astro.url.pathname : base + Astro.url.pathname.replace(/^\/+/, '');
 const canonical = new URL(canonicalPath, Astro.site).href;
 const siteUrl = new URL(base, Astro.site).href;
 ---
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang={language} dir="ltr">
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#142b4a" /><meta name="description" content={description} />
+<meta name="theme-color" content="#142b4a" /><meta name="description" content={localizedDescription} />
 <meta name="robots" content={robots} /><link rel="canonical" href={canonical} />{alternates.map((item) => <link rel="alternate" hreflang={item.lang} href={item.href} />)}
-<meta name="author" content="Imad Limrani" /><meta property="og:type" content="website" /><meta property="og:title" content={title} />
-<meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:site_name" content="EduBooks" /><meta property="og:locale" content="en_US" />
-<meta name="twitter:card" content="summary" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><title>{title}</title>
-<script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"WebPage","name":title,"description":description,"url":canonical,"isPartOf":{"@type":"WebSite","name":"EduBooks","url":siteUrl},"inLanguage":"en"})} />
+<meta name="author" content="Imad Limrani" /><meta property="og:type" content="website" /><meta property="og:title" content={localizedTitle} />
+<meta property="og:description" content={localizedDescription} /><meta property="og:url" content={canonical} /><meta property="og:site_name" content="EduBooks" /><meta property="og:locale" content={locale} />
+<meta name="twitter:card" content="summary" /><meta name="twitter:title" content={localizedTitle} /><meta name="twitter:description" content={localizedDescription} /><title>{localizedTitle}</title>
+<script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"WebPage","name":title,"description":description,"url":canonical,"isPartOf":{"@type":"WebSite","name":"EduBooks","url":siteUrl},"inLanguage":language})} />
 <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" />
@@ -50,7 +53,7 @@ const siteUrl = new URL(base, Astro.site).href;
 <button type="button" data-set-lang="es" lang="es">Español</button>
 </div>
 </div>
-<main id="main" data-title-en={title} data-description-en={description}><slot /></main>
+<main id="main" data-default-language={language} data-title-en={title} data-title-fr={titleFr ?? title} data-title-es={titleEs ?? title} data-description-en={description} data-description-fr={descriptionFr ?? description} data-description-es={descriptionEs ?? description}><slot /></main>
 <footer id="page-bottom" class="site-footer"><div class="container footer-main">
 <div class="footer-brand-column"><a class="brand brand-footer" href={base}><span class="brand-mark">E</span><span class="brand-name">Edu<span>Books</span><small>BY IMAD LIMRANI</small></span></a><p data-en="Thoughtful resources for a lifetime of learning." data-fr="Des ressources conçues pour apprendre tout au long de la vie." data-es="Recursos útiles para aprender durante toda la vida.">Thoughtful resources for a lifetime of learning.</p>
 <div class="social-block"><span class="social-heading" data-en="Follow EduBooks" data-fr="Suivre EduBooks" data-es="Sigue a EduBooks">Follow EduBooks</span><nav class="social-icons" aria-label="EduBooks social media">
@@ -75,7 +78,8 @@ const mobileMenu=document.querySelector<HTMLButtonElement>('.menu-toggle');
 const nav=document.querySelector<HTMLElement>('.primary-nav');
 const supported=['en','fr','es'] as const;
 type SupportedLanguage=(typeof supported)[number];
-let lang:SupportedLanguage='en';
+const mainElement=document.querySelector<HTMLElement>('main');
+let lang:SupportedLanguage=(mainElement?.dataset.defaultLanguage as SupportedLanguage)||'en';
 try {
   const saved=localStorage.getItem('edubooks-language');
   if(saved && supported.includes(saved as SupportedLanguage)) lang=saved as SupportedLanguage;
@@ -95,14 +99,30 @@ function applyLanguage():void {
   document.querySelectorAll<HTMLInputElement>('[data-placeholder-en]').forEach((element)=>{
     element.placeholder=element.dataset['placeholder'+lang.toUpperCase()]||element.dataset.placeholderEn||'';
   });
-  const main=document.querySelector<HTMLElement>('main');
-  const heading=main?.querySelector<HTMLElement>('h1');
-  const firstParagraph=main?.querySelector<HTMLElement>('p');
-  const title=lang==='en' ? main?.dataset.titleEn : heading?.textContent?.trim()+' — EduBooks';
+  const heading=mainElement?.querySelector<HTMLElement>('h1');
+  const firstParagraph=mainElement?.querySelector<HTMLElement>('p');
+  const title=mainElement?.dataset['title'+lang.toUpperCase()] || (lang==='en' ? mainElement?.dataset.titleEn : heading?.textContent?.trim()+' — EduBooks');
   if(title) document.title=title;
-  const description=lang==='en' ? main?.dataset.descriptionEn : firstParagraph?.textContent?.trim();
+  const description=mainElement?.dataset['description'+lang.toUpperCase()] || (lang==='en' ? mainElement?.dataset.descriptionEn : firstParagraph?.textContent?.trim());
   const descriptionMeta=document.querySelector<HTMLMetaElement>('meta[name="description"]');
   if(description&&descriptionMeta) descriptionMeta.content=description;
+  document.querySelector<HTMLMetaElement>('meta[property="og:locale"]')?.setAttribute('content',lang==='fr'?'fr_FR':lang==='es'?'es_ES':'en_US');
+  document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute('content',title||document.title);
+  document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]')?.setAttribute('content',title||document.title);
+  if(description){
+    document.querySelector<HTMLMetaElement>('meta[property="og:description"]')?.setAttribute('content',description);
+    document.querySelector<HTMLMetaElement>('meta[name="twitter:description"]')?.setAttribute('content',description);
+  }
+  const pageSchema=document.querySelector<HTMLScriptElement>('head script[type="application/ld+json"]');
+  if(pageSchema){
+    try {
+      const schema=JSON.parse(pageSchema.textContent||'{}');
+      schema.inLanguage=lang;
+      schema.name=title||schema.name;
+      schema.description=description||schema.description;
+      pageSchema.textContent=JSON.stringify(schema);
+    } catch { /* Keep the server-rendered structured data if parsing fails. */ }
+  }
   if(currentLanguage) currentLanguage.textContent=lang.toUpperCase();
   languageMenu?.querySelectorAll<HTMLButtonElement>('[data-set-lang]').forEach((button)=>{
     button.setAttribute('aria-pressed',String(button.dataset.setLang===lang));
