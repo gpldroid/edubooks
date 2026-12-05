@@ -286,7 +286,7 @@ test('shared layout emits language-aware metadata and updates it when the visito
   for (const token of [
     '<html lang={language}',
     'og:locale',
-    'inLanguage:language',
+    '\"inLanguage\":language',
     'data-default-language={language}',
     'data-title-fr={titleFr}',
     'data-title-es={titleEs}',
