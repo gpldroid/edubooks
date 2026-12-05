@@ -67,6 +67,7 @@ const { url } = Astro.props;
     const pdfUrl = reader.dataset.pdfUrl;
     const canvas = reader.querySelector('[data-pdf-canvas]');
     const pageWrap = reader.querySelector('[data-pdf-page-wrap]');
+    const readerFrame = reader.querySelector('.reader-frame');
     const status = reader.querySelector('[data-pdf-status]');
     const errorPanel = reader.querySelector('[data-pdf-error]');
     const pageInput = reader.querySelector('[data-pdf-page]');
@@ -119,7 +120,7 @@ const { url } = Astro.props;
         const page = await pdfDocument.getPage(currentPage);
         if (sequence !== renderSequence) return;
         const baseViewport = page.getViewport({ scale: 1 });
-        const availableWidth = Math.max(240, pageWrap.clientWidth - 32);
+        const availableWidth = Math.max(240, readerFrame.clientWidth - 56);
         baseScale = Math.min(1.8, availableWidth / baseViewport.width);
         const viewport = page.getViewport({ scale: baseScale * zoom });
         const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
@@ -187,11 +188,12 @@ const { url } = Astro.props;
           clearTimeout(resizeTimer);
           resizeTimer = setTimeout(() => renderCurrentPage(), 120);
         });
-        observer.observe(pageWrap);
+        observer.observe(readerFrame);
       }
     } catch (error) {
       console.error('EduBooks PDF.js loading error:', error);
       status.hidden = true;
+      pageWrap.hidden = true;
       errorPanel.hidden = false;
       controls.forEach((control) => { control.disabled = true; });
     }
@@ -224,9 +226,9 @@ const { url } = Astro.props;
   .reader-loading{display:flex;align-items:center;justify-content:center;gap:12px;min-height:520px;color:#40576b;font-size:13px;font-weight:700}
   .reader-spinner{width:22px;height:22px;border:3px solid #c7d6d5;border-top-color:#388b82;border-radius:50%;animation:pdf-spin .8s linear infinite}
   @keyframes pdf-spin{to{transform:rotate(360deg)}}
-  .pdf-page-wrap{min-height:100%;display:flex;justify-content:center;align-items:flex-start;padding:18px 12px}
+  .pdf-page-wrap{min-height:100%;display:flex;justify-content:center;align-items:flex-start;padding:18px 12px;width:max-content;min-width:100%;box-sizing:border-box}
   .pdf-page-wrap[hidden],.reader-loading[hidden],.reader-error[hidden]{display:none}
-  .pdf-page-wrap canvas{display:block;max-width:100%;height:auto;box-shadow:0 5px 22px rgb(15 35 50 / 18%);background:#fff}
+  .pdf-page-wrap canvas{display:block;max-width:none;height:auto;box-shadow:0 5px 22px rgb(15 35 50 / 18%);background:#fff}
   .reader-error{display:grid;justify-items:center;align-content:center;gap:10px;min-height:520px;padding:28px;text-align:center;color:#40576b}
   .reader-error strong{color:#183452;font-size:15px}
   .reader-error p{max-width:440px;margin:0;font-size:13px;line-height:1.7}
