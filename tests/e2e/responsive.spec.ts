@@ -191,8 +191,14 @@ test('published book reader stays on the book page and keeps the overview and co
   await expect(page.locator('.toc-section h2')).toContainText('Table of contents');
   const reader = page.locator('.online-pdf-reader');
   await expect(reader).toBeVisible();
-  await expect(reader.locator('.reader-open')).toHaveAttribute('href', '#pdf-reader-canvas');
+  await expect(reader.locator('[data-reader-content]')).toBeHidden();
+  await expect(reader.getByRole('button', { name: 'Read here' })).toBeVisible();
+  await expect(reader.locator('canvas')).toBeHidden();
   await expect(reader.locator('iframe')).toHaveCount(0);
+  await reader.getByRole('button', { name: 'Read here' }).click();
+  await expect(reader.locator('[data-reader-content]')).toBeVisible();
+  await expect(reader.locator('canvas')).toBeVisible({ timeout: 30000 });
+  await expect(page).toHaveURL('/edubooks/books/language-foundations-en/');
   const download = page.getByRole('link', { name: 'Download PDF' });
   await expect(download).toHaveAttribute('href', '/edubooks/books/language-foundations-en/download/');
   await expect(page.locator('.pdf-preview-dialog')).toHaveCount(0);

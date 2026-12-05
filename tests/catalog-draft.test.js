@@ -38,8 +38,13 @@ test('published catalogue editions expose both preview and full PDF paths', () =
   assert.match(detail, /OnlinePdfReader/);
   assert.match(detail, /book\.downloadPdf/);
   assert.doesNotMatch(detail, /Read book online|<dialog|<iframe|showModal\(\)/);
-  assert.match(detail, /reader-summary/);
-  assert.match(reader, /PDF Reader Online/);
+  assert.match(detail, /INSIDE THE BOOK/);
+  assert.match(detail, /Table of contents/);
+  assert.ok(detail.indexOf('<figure class="detail-cover"') < detail.indexOf('<section class="toc-section"'));
+  assert.match(reader, /data-reader-content/);
+  assert.match(reader, /data-reader-open/);
+  assert.match(reader, /readerContent\.hidden = false/);
+  assert.match(reader, /pdfjs\.getDocument/);
   assert.match(reader, /data-en="Read here"/);
   assert.match(reader, /<canvas/);
   assert.match(reader, /pdfjs-dist@4\.10\.38/);

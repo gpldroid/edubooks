@@ -88,11 +88,15 @@ test('published books use the PDF.js canvas reader without an iframe or upload d
   const catalog = read('src/data/catalog.ts');
   for (const token of ['data-en="Explore book"', 'free-access-label', 'data-en="Free PDF"']) assert.ok(card.includes(token), 'Missing review-only card action: ' + token);
   const reader = read('src/components/books/OnlinePdfReader.astro');
-  for (const token of ['Table of contents', 'OnlinePdfReader', 'reader-summary', 'Download PDF', 'book.downloadPdf']) assert.ok(detail.includes(token), 'Missing online PDF reader feature: ' + token);
-  for (const token of ['PDF Reader Online', 'data-en="Read here"', 'href="#pdf-reader-canvas"', '<canvas', 'data-pdf-url={url}', 'pdfjs-dist@4.10.38', 'GlobalWorkerOptions.workerSrc', 'data-pdf-next', 'data-pdf-zoom-in', 'data-pdf-fit']) assert.ok(reader.includes(token), 'Missing PDF.js reader feature: ' + token);
+  for (const token of ['Table of contents', 'INSIDE THE BOOK', 'OnlinePdfReader', 'Download PDF', 'book.downloadPdf']) assert.ok(detail.includes(token), 'Missing online PDF reader feature: ' + token);
+  for (const token of ['data-reader-open', 'data-reader-content', 'data-en="Read here"', '<canvas', 'data-pdf-url={url}', 'pdfjs-dist@4.10.38', 'GlobalWorkerOptions.workerSrc', 'data-pdf-next', 'data-pdf-zoom-in', 'data-pdf-fit']) assert.ok(reader.includes(token), 'Missing PDF.js reader feature: ' + token);
   assert.ok(!reader.includes('<iframe'), 'PDF.js reader must not use an iframe');
   assert.ok(!detail.includes('Read book online'));
-  assert.ok(detail.indexOf('<OnlinePdfReader') < detail.indexOf('<p class="reader-summary"'), 'Reader explanation must follow the embedded reader');
+  assert.ok(detail.indexOf('<figure class="detail-cover"') < detail.indexOf('<section class="toc-section"'), 'Table of contents must follow the cover image');
+  assert.ok(reader.indexOf('data-reader-open') < reader.indexOf('data-reader-content'), 'Read here trigger must precede the hidden reader');
+  assert.ok(reader.includes('readerContent.hidden = false'), 'Reader must open only after the trigger is activated');
+  assert.ok(!detail.includes('reader-summary'));
+  assert.ok(!read('src/layouts/BaseLayout.astro').includes('An independent educational publishing project by Imad Limrani.'));
   assert.ok(!detail.includes('<dialog'));
   assert.ok(!detail.includes('data-pdf-frame'));
   assert.ok(!detail.includes('showModal()'));
