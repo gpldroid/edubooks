@@ -687,3 +687,116 @@ body.inner-page .reader-actions > a { min-width: 0; flex: 1 1 190px; white-space
     letter-spacing: -.01em;
   }
 }
+
+/* Mobile reading-width and typography correction.
+   Keep a stable page gutter and prevent text boxes from crossing it. */
+@media screen and (max-width: 760px) {
+  body.inner-page .content-section > .container {
+    width: calc(100% - 32px);
+    max-width: var(--eb-content);
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+
+  body.inner-page .editorial-content,
+  body.inner-page .faq-content,
+  body.inner-page .book-detail,
+  body.inner-page .related-editions {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-inline: auto;
+  }
+
+  body.inner-page .editorial-content,
+  body.inner-page .faq-content {
+    padding-inline: 0;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  body.inner-page .editorial-content :where(h1, h2, h3, h4, p, li, a, blockquote),
+  body.inner-page .faq-content :where(h1, h2, h3, h4, p, li, a, blockquote),
+  body.inner-page .book-summary :where(h1, h2, h3, h4, p, li, a, dd, dt),
+  body.inner-page .toc-section :where(h1, h2, h3, h4, p, li, a) {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+    word-break: normal;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  body.inner-page .editorial-content h2,
+  body.inner-page .faq-content h2,
+  body.inner-page .content-section h2 {
+    font-size: clamp(1.22rem, 5vw, 1.55rem);
+    line-height: 1.32;
+    letter-spacing: -.015em;
+    text-wrap: balance;
+  }
+
+  body.inner-page .editorial-content p,
+  body.inner-page .editorial-content li,
+  body.inner-page .faq-content p,
+  body.inner-page .faq-content li,
+  body.inner-page .book-summary .description,
+  body.inner-page .toc-title {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  body.inner-page .editorial-content ul,
+  body.inner-page .editorial-content ol,
+  body.inner-page .faq-content ul,
+  body.inner-page .faq-content ol {
+    padding-inline-start: 1.2rem;
+  }
+
+  body.inner-page .editorial-contact-panel {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+    padding: clamp(16px, 4.5vw, 22px);
+  }
+
+  body.inner-page .book-intro,
+  body.inner-page .book-visual-column,
+  body.inner-page .book-summary,
+  body.inner-page .toc-section,
+  body.inner-page .book-facts,
+  body.inner-page .reader-actions,
+  body.inner-page .related-editions {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body.inner-page .book-facts > div,
+  body.inner-page .reader-actions > * {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  body.inner-page .reader-actions > a {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  body.inner-page .content-section > .container {
+    width: calc(100% - 28px);
+  }
+
+  body.inner-page .editorial-content h2,
+  body.inner-page .faq-content h2,
+  body.inner-page .content-section h2 {
+    letter-spacing: -.01em;
+  }
+
+  body.inner-page .toc-section {
+    padding: 16px;
+  }
+}
