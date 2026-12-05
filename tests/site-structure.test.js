@@ -295,7 +295,7 @@ test('shared layout emits language-aware metadata and updates it when the visito
     "schema.inLanguage=lang"
   ]) assert.ok(layout.includes(token), 'Missing localized metadata behavior: ' + token);
   const bookRoute = read('src/pages/books/[slug].astro');
-  for (const token of ['language={book.language}', 'titleFr={book.titleFr', 'titleEs={book.titleEs', 'descriptionFr={book.descriptionFr', 'descriptionEs={book.descriptionEs']) {
+  for (const token of ['language={book.language ===', 'titleFr={book.titleFr', 'titleEs={book.titleEs', 'descriptionFr={book.descriptionFr', 'descriptionEs={book.descriptionEs']) {
     assert.ok(bookRoute.includes(token), 'Missing edition metadata prop: ' + token);
   }
 });
