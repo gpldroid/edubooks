@@ -261,6 +261,10 @@ test('DM Sans stylesheet is enabled directly instead of relying on a print-media
   await page.goto('/edubooks/');
   const fontStylesheet = page.locator('link[rel="stylesheet"][href*="fonts.googleapis.com/css2?family=DM+Sans"]');
   await expect(fontStylesheet).toHaveCount(1);
-  await expect(fontStylesheet).toHaveAttribute('media', /^(all)?$/);
-  await expect(fontStylesheet).not.toHaveAttribute('onload', /this\.media/);
+  const attributes = await fontStylesheet.evaluate((element) => ({
+    media: element.getAttribute('media'),
+    onload: element.getAttribute('onload')
+  }));
+  expect([null, 'all']).toContain(attributes.media);
+  expect(attributes.onload).toBeNull();
 });
