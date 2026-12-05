@@ -1,82 +1,72 @@
 # EduBooks — Project handover
 
-**Updated:** 2026-11-23  
+**Updated:** 2026-12-05  
 **Repository:** https://github.com/gpldroid/edubooks  
 **Website:** https://gpldroid.github.io/edubooks/  
 **Public library:** https://gpldroid.github.io/edubooks/books/
 
-## Current product decision
+## Product and publication model
 
-EduBooks is a free, website-only PDF library. Visitors can browse books, open a sample in a large same-page modal dialog and download the complete PDF directly from the website. The sample is loaded only after the visitor activates the preview control and is unloaded when the dialog closes. There are no paid products, sales, checkout, subscriptions, payment buttons or external store delivery. Gumroad and PayPal are not part of this project.
+EduBooks is a free, website-only digital library. Visitors can browse published educational books, read the complete PDF in the on-page PDF.js reader, use the page-listening controls where supported by their browser, and download the complete PDF. There are no accounts, paid products, checkout, subscriptions, payment buttons or external-store delivery. Gumroad and PayPal are not part of the current product.
 
-The supported website and publication languages are English, French and Spanish. Every title is issued as three independent monolingual editions.
+The supported website and publication languages are English, French and Spanish. Each language edition is an independent publication, not an assumed machine translation of another edition.
 
-## Published collection
+## Published catalogue
 
-| Title | English | French | Spanish |
-|---|---|---|---|
-| Language Foundations | 10 units | 10 units | 10 units |
-| Essential Vocabulary | 12 units | 12 units | 12 units |
+The current catalogue contains three titles, each with English, French and Spanish editions:
 
-All nine editions across three titles are registered in `src/data/catalog.ts`. Each has a public cover, a five-page sample PDF, a complete PDF and a detail page with language switching.
+| Title | EN | FR | ES |
+|---|---:|---:|---:|
+| Language Foundations | Published | Published | Published |
+| Essential Vocabulary | Published | Published | Published |
+| English Starter A1 | Published | Published | Published |
 
-- [Language Foundations — EN](https://gpldroid.github.io/edubooks/books/language-foundations-en/)
-- [Language Foundations — FR](https://gpldroid.github.io/edubooks/books/language-foundations-fr/)
-- [Language Foundations — ES](https://gpldroid.github.io/edubooks/books/language-foundations-es/)
-- [Essential Vocabulary — EN](https://gpldroid.github.io/edubooks/books/essential-vocabulary-en/)
-- [Essential Vocabulary — FR](https://gpldroid.github.io/edubooks/books/essential-vocabulary-fr/)
-- [Essential Vocabulary — ES](https://gpldroid.github.io/edubooks/books/essential-vocabulary-es/)
+All nine editions are registered in `src/data/catalog.ts`. Their current website publication status must not be confused with completion of human editorial, language, pedagogical, rights or accessibility review. The review evidence for each edition is tracked separately in [the editorial review register](EDITORIAL-REVIEW-REGISTER.md).
 
 ## Production architecture
 
-- Astro 5 static website deployed through GitHub Pages.
-- Project-site base path: `/edubooks`.
-- The GitHub Actions production workflow builds all nine PDFs from the authoritative Markdown manuscripts, creates separate five-page samples, runs technical PDF checks and stages the generated assets for the Pages site.
-- The catalogue validates required metadata and public PDF paths.
-- Book detail pages include an on-demand, browser-native PDF preview dialog, a separate full-book download action, a table of contents and links to the other language editions.
-- The preview dialog is implemented in `src/components/books/BookPreview.astro` with native HTML `<dialog>`; its iframe source is assigned on user activation and cleared on close. It does not add a PDF.js runtime dependency.
-- The site metadata includes canonical URLs, localized alternates, page descriptions, keyword metadata and structured website data.
+- Astro 5 static website.
+- GitHub Pages project-site base path: `/edubooks/`; the Astro configuration also detects common root-hosted providers.
+- The production workflow generates complete PDFs and separate sample PDFs from the authoritative manuscripts, runs technical checks and stages the public assets.
+- `src/data/catalog.ts` is the catalogue source of truth and validates edition metadata, publication status and public PDF paths.
+- Book detail pages are generated from the catalogue at `src/pages/books/[slug].astro`.
+- `src/components/books/OnlinePdfReader.astro` provides the PDF.js canvas reader, with PDF.js and its matching worker pinned to the same CDN version.
+- `src/scripts/pdf-speech.js` extracts text from the current PDF page and uses the browser's Speech Synthesis API. Voice availability and quality depend on the visitor's device and browser; scanned image-only pages cannot be read without OCR.
+- `src/components/books/BookCard.astro` links the listening action to the book detail page and opens the reader. Audio does not start automatically.
+- `src/pages/sitemap.xml.ts` builds absolute URLs from the configured Astro site origin and base path.
+- `src/layouts/BaseLayout.astro` supplies shared language-aware document metadata, canonical URLs, alternate-language links and WebPage structured data.
 
-## PDF preview regression checks
+## Quality and release policy
 
-The regression tests assert that the sample is not loaded on initial page render, opens in the same-page dialog after a click, and is unloaded on close. The Playwright suite also checks the separate complete-book download link and fallback sample links.
+Automated checks establish technical conditions only. They do not replace human review or prove legal rights, pedagogical quality, PDF/UA conformance or screen-reader usability.
 
-## Editorial and accessibility status
+Every new title and every language edition must receive its own review record. Do not treat approval of one language as approval of another. A published edition may remain available while an outstanding review is recorded, but do not claim a review or certification is complete without dated evidence.
 
-The nine editions across Language Foundations, Essential Vocabulary and English Starter A1 are available as free website publications. Their manuscript front matter now states that publication status accurately. This does not mean that the publisher's human editorial, language, pedagogical or accessibility reviews are complete.
+Use these project controls:
 
-Automated production checks are not human editorial approval. The PDFs include tagged-PDF metadata, but that alone does not establish PDF/UA conformance, correct semantic reading order or screen-reader usability.
+- [Editorial review register](EDITORIAL-REVIEW-REGISTER.md) — one status row per edition, including future additions.
+- [Reusable edition review record](templates/EDITION-REVIEW-RECORD.md) — duplicate for each edition and review cycle.
+- [Editorial release checklist](EDITORIAL-RELEASE-CHECKLIST.md) — review requirements and release evidence.
+- [Rights and licence register](RIGHTS-AND-LICENSE-REGISTER.md) — itemized permissions, sources and restrictions.
+- [Current work register](REMAINING-WORK-REGISTER.md) — active project priorities.
+- [Asset rights audit](editorial/asset-rights-audit-2026-11-22.md) — historical audit scope and findings; it is not a blanket clearance for later additions.
 
-Do not add human reviewer names, dates, approvals or accessibility claims unless the publisher has supplied and confirmed them. Do not claim formal CEFR certification.
+## Source locations
 
-## Important source locations
+- `content/books/` — authoritative language-edition manuscripts.
+- `src/data/catalog.ts` — catalogue, language metadata and publication validation.
+- `src/pages/` — public routes, book pages and sitemap.
+- `src/components/books/` — book cards, PDF reader and book presentation.
+- `src/scripts/pdf-speech.js` — browser-native page listening.
+- `src/layouts/BaseLayout.astro` — shared page metadata and language selection.
+- `.github/workflows/` and `.github/scripts/` — PDF production, validation and deployment.
+- `public/covers/`, `public/previews/`, `public/books/` — public artwork and generated PDFs.
 
-- `content/books/01-language-foundations/{en,fr,es}/manuscript.md`
-- `content/books/02-essential-vocabulary/{en,fr,es}/manuscript.md`
-- `src/data/catalog.ts`
-- `src/pages/index.astro`
-- `src/pages/books/`
-- `src/components/books/BookCard.astro`
-- `src/components/books/BookPreview.astro`
-- `src/layouts/BaseLayout.astro`
-- `src/styles/site.css`
-- `.github/workflows/`
-- `.github/scripts/`
-- `public/covers/`, `public/previews/`, `public/books/`
+## Ongoing maintenance
 
-## Continuation priorities
-
-1. Build a detailed content-enhancement plan for the existing two titles, unit by unit, preserving the independent English, French and Spanish editions.
-2. Improve practical examples, dialogues, exercise variety, answer explanations and review activities; avoid unreviewed machine translation.
-3. Reconcile every closed-answer exercise with its answer key and regenerate all affected PDFs and samples.
-4. Complete and document the publisher's human editorial review for each language edition.
-5. Complete the publisher's accessibility assessment and record its actual scope and findings.
-6. Prepare the next title only after the first collection's content and review priorities are settled.
-7. Verify the public library and PDF URLs after each production deployment.
-
-## Security and publishing policy
-
-- Keep API keys, access tokens and private account data out of Git.
-- Do not restore old store integrations, sales copy or paid-download flows.
-- Do not publish internal CI artifacts as public PDFs.
-- Preserve source manuscripts and documented release evidence.
+1. Keep manuscript, catalogue metadata, cover, sample and full PDF aligned for every edition.
+2. Complete and update the edition review record after every material content revision.
+3. Reconcile every closed-answer exercise with its answer key.
+4. Verify canonical URLs, hreflang alternates, sitemap URLs and public PDF links after deployment.
+5. Preserve the free website-only distribution model unless the publisher explicitly changes it.
+6. Keep secrets and private account information out of the repository.
