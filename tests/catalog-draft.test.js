@@ -40,8 +40,11 @@ test('published catalogue editions expose both preview and full PDF paths', () =
   assert.doesNotMatch(detail, /Read book online|<dialog|<iframe|showModal\(\)/);
   assert.match(detail, /reader-summary/);
   assert.match(reader, /PDF Reader Online/);
-  assert.match(reader, /data-en="Read"/);
-  assert.match(reader, /<iframe/);
+  assert.match(reader, /data-en="Read here"/);
+  assert.match(reader, /<canvas/);
+  assert.match(reader, /pdfjs-dist@4\.10\.38/);
+  assert.match(reader, /GlobalWorkerOptions\.workerSrc/);
+  assert.doesNotMatch(reader, /<iframe/);
   assert.match(detail, /Download PDF/);
   assert.ok(download.includes('book.downloadPdf'));
   assert.match(download, /Download PDF/);

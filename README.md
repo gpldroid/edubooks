@@ -2,7 +2,7 @@
 
 **Learn. Practice. Grow.**
 
-EduBooks is a free digital library of practical educational books and PDF workbooks. Visitors can explore each title, open a sample in a large PDF reading dialog on the same page, and download the complete PDF free of charge.
+EduBooks is a free digital library of practical educational books and PDF workbooks. Visitors can explore each title, read the complete published PDF in an in-page PDF.js canvas reader, and download the complete PDF free of charge.
 
 - **Website:** https://gpldroid.github.io/edubooks/
 - **Library:** https://gpldroid.github.io/edubooks/books/
@@ -10,7 +10,7 @@ EduBooks is a free digital library of practical educational books and PDF workbo
 - **Publisher:** Imad Limrani
 - **Languages:** English, French and Spanish
 - **Distribution:** Free access through the EduBooks website only
-- **Formats:** On-demand in-page PDF sample preview and complete PDF download
+- **Formats:** In-page PDF.js reader and complete PDF download
 
 ## Published collection
 
@@ -26,11 +26,11 @@ Each edition has its own book page, five-page PDF sample and complete downloadab
 
 1. Browse the [EduBooks library](https://gpldroid.github.io/edubooks/books/).
 2. Choose a title and language edition.
-3. Select **Preview PDF** to open the sample in a large dialog without leaving the book page.
-4. Read using the PDF controls provided by the browser. If inline PDF rendering is unavailable, use the dialog's fallback links to open or download the sample.
+3. The complete published PDF loads in the book page through PDF.js and is rendered to an HTML canvas; no iframe or browser-native PDF plugin is used.
+4. Use the reader toolbar to move between pages, enter a page number, zoom in or out, and fit the page to the reader width. If PDF.js cannot load, use the direct PDF fallback link.
 5. Select **Download PDF** to download the complete book.
 
-The sample PDF is loaded only after the visitor opens the preview. Closing the dialog removes the iframe source, ending the embedded document session. The preview is not rendered or downloaded automatically on initial page load. The full-book download remains a separate action.
+The PDF files are generated into `public/books/` by the publishing workflow and served as static assets. The PDF.js module and matching worker are loaded from the same pinned CDN release; the document itself is fetched from the EduBooks static asset URL.
 
 No account, subscription, checkout or payment is required. EduBooks does not distribute books through Gumroad or PayPal.
 
@@ -71,7 +71,7 @@ Explicit `ASTRO_SITE` and `ASTRO_BASE_PATH` values take precedence over automati
 - `src/data/catalog.ts` — book, language, category and PDF metadata
 - `src/pages/` — public website pages
 - `src/components/books/BookCard.astro` — library cards
-- `src/components/books/BookPreview.astro` — book details, on-demand PDF dialog and preview lifecycle
+- `src/components/books/BookPreview.astro` — book details and the PDF.js canvas reader
 - `.github/workflows/` — automated PDF production, quality checks and GitHub Pages deployment
 
 ## Publishing principles

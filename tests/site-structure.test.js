@@ -80,7 +80,7 @@ test('book library requires localized metadata, a TOC and a bounded PDF sample',
   assert.ok(catalog.includes("book.status !== 'draft' && book.status !== 'published'"));
 });
 
-test('published books open the complete PDF directly in the browser reader without an upload dialog', () => {
+test('published books use the PDF.js canvas reader without an iframe or upload dialog', () => {
   const card = read('src/components/books/BookCard.astro');
   const detail = read('src/components/books/BookPreview.astro');
   const route = read('src/pages/books/[slug].astro');
@@ -89,7 +89,8 @@ test('published books open the complete PDF directly in the browser reader witho
   for (const token of ['data-en="Explore book"', 'free-access-label', 'data-en="Free PDF"']) assert.ok(card.includes(token), 'Missing review-only card action: ' + token);
   const reader = read('src/components/books/OnlinePdfReader.astro');
   for (const token of ['Table of contents', 'OnlinePdfReader', 'reader-summary', 'Download PDF', 'book.downloadPdf']) assert.ok(detail.includes(token), 'Missing online PDF reader feature: ' + token);
-  for (const token of ['PDF Reader Online', 'data-en="Read here"', '<iframe', 'target="_blank"', 'rel="noopener noreferrer"']) assert.ok(reader.includes(token), 'Missing embedded reader control: ' + token);
+  for (const token of ['PDF Reader Online', 'data-en="Read here"', 'href="#pdf-reader-canvas"', '<canvas', 'data-pdf-url={url}', 'pdfjs-dist@4.10.38', 'GlobalWorkerOptions.workerSrc', 'data-pdf-next', 'data-pdf-zoom-in', 'data-pdf-fit']) assert.ok(reader.includes(token), 'Missing PDF.js reader feature: ' + token);
+  assert.ok(!reader.includes('<iframe'), 'PDF.js reader must not use an iframe');
   assert.ok(!detail.includes('Read book online'));
   assert.ok(detail.indexOf('<OnlinePdfReader') < detail.indexOf('<p class="reader-summary"'), 'Reader explanation must follow the embedded reader');
   assert.ok(!detail.includes('<dialog'));
@@ -187,9 +188,9 @@ test('mobile tab bar replaces Explore with a direct, accessible library search d
   assert.ok(library.includes("window.location.hash==='#book-search'"));
 });
 
-test('FAQ explains direct browser PDF reading and links to key library routes', () => {
+test('FAQ explains PDF.js page navigation and zoom and links to key library routes', () => {
   const faq = read('src/pages/faq.astro');
-  for (const token of ['PDF Reader Online', 'Select Read', 'complete book directly', 'No file upload', 'Download PDF', 'books/', 'terms/', 'contact/', 'data-en=', 'data-fr=', 'data-es=']) {
+  for (const token of ['PDF.js reader', 'Select Read here', 'page controls', 'zoom controls', 'No file upload', 'Download PDF', 'books/', 'terms/', 'contact/', 'data-en=', 'data-fr=', 'data-es=']) {
     assert.ok(faq.includes(token), 'Missing FAQ content or internal link: ' + token);
   }
 });
