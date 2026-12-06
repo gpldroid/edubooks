@@ -277,7 +277,7 @@ test('root-hosted deployments reuse the canonical GitHub Pages PDF assets', () =
 
 test('sitemap URLs use the configured Astro origin and project base path', () => {
   const sitemap = read('src/pages/sitemap.xml.ts');
-  assert.ok(sitemap.includes('new URL(import.meta.env.BASE_URL, Astro.site'));
+  assert.ok(sitemap.includes('new URL(import.meta.env.BASE_URL, import.meta.env.SITE'));
   assert.ok(!sitemap.includes("const siteOrigin = 'https://gpldroid.github.io'"));
 });
 
