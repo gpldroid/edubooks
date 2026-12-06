@@ -1,6 +1,6 @@
 # EduBooks — Project handover
 
-**Updated:** 2026-12-05  
+**Updated:** 2026-12-06  
 **Repository:** https://github.com/gpldroid/edubooks  
 **Website:** https://gpldroid.github.io/edubooks/  
 **Public library:** https://gpldroid.github.io/edubooks/books/
@@ -34,7 +34,8 @@ All nine editions are registered in `src/data/catalog.ts`. Their current website
 - `src/scripts/pdf-speech.js` extracts text from the current PDF page and uses the browser's Speech Synthesis API. Voice availability and quality depend on the visitor's device and browser; scanned image-only pages cannot be read without OCR.
 - `src/components/books/BookCard.astro` links the listening action to the book detail page and opens the reader. Audio does not start automatically.
 - `src/pages/sitemap.xml.ts` builds absolute URLs from the configured Astro site origin and base path.
-- `src/layouts/BaseLayout.astro` supplies shared language-aware document metadata, canonical URLs, alternate-language links and WebPage structured data.
+- `src/layouts/BaseLayout.astro` supplies shared language-aware document metadata, canonical URLs, alternate-language links and WebPage structured data. 
+- `src/components/ui/ScrollControls.astro` provides the page scroll controls; its wrapper uses `role="group"` for its accessible label (fix merged in PR #66).
 
 ## Quality and release policy
 
@@ -51,7 +52,7 @@ Use these project controls:
 - [Current work register](REMAINING-WORK-REGISTER.md) — active project priorities.
 - [Asset rights audit](editorial/asset-rights-audit-2026-11-22.md) — historical audit scope and findings; it is not a blanket clearance for later additions.
 
-## Source locations
+## Recent PageSpeed observation\n\nA publisher-run PageSpeed report most recently showed CLS 0.14. This is above the 0.10 'good' threshold. The source element responsible for the shift has not yet been established. Treat this as an open investigation, not as a confirmed image, font, toolbar or script defect. Use the PageSpeed 'Layout shifts' / affected-elements diagnostics and reproduce on the same URL and device profile before changing layout code. Track the work in [the current work register](REMAINING-WORK-REGISTER.md).\n\n## Source locations
 
 - `content/books/` — authoritative language-edition manuscripts.
 - `src/data/catalog.ts` — catalogue, language metadata and publication validation.

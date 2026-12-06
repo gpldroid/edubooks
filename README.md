@@ -53,7 +53,15 @@ The Astro configuration supports multiple static hosting platforms from the same
 
 Explicit `ASTRO_SITE` and `ASTRO_BASE_PATH` values take precedence over automatic detection. Vercel and other hosts still need to be connected to this GitHub repository and configured to run `npm run build` with `dist` as the output directory.
 
+## Recent quality and maintenance notes
+
+- **Accessibility:** the page scroll-controls wrapper now has `role="group"` so its `aria-label` is attached to a semantic group. The fix was merged in PR [#66](https://github.com/gpldroid/edubooks/pull/66).
+- **SEO and editorial governance:** sitemap origin/base-path handling, localized edition metadata, and per-edition editorial review records were updated in PR [#65](https://github.com/gpldroid/edubooks/pull/65).
+- **Core Web Vitals follow-up:** a recent PageSpeed run reported CLS **0.14**. This is in the “needs improvement” range; the target is **0.10 or lower**. The shifting element has not yet been identified, so no cause or fix is claimed. See the current work register for the investigation task.
+
 ## Project records
+
+- [Changelog](CHANGELOG.md)
 
 - [Project handover](docs/PROJECT-HANDOVER.md)
 - [Website publishing model](docs/SITE-ONLY-PUBLISHING-MODEL.md)
