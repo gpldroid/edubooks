@@ -34,7 +34,8 @@ All nine editions are registered in `src/data/catalog.ts`. Their current website
 - `src/scripts/pdf-speech.js` extracts text from the current PDF page and uses the browser's Speech Synthesis API. Voice availability and quality depend on the visitor's device and browser; scanned image-only pages cannot be read without OCR.
 - `src/components/books/BookCard.astro` links the listening action to the book detail page and opens the reader. Audio does not start automatically.
 - `src/pages/sitemap.xml.ts` builds absolute URLs from the configured Astro site origin and base path.
-- `src/layouts/BaseLayout.astro` supplies shared language-aware document metadata, canonical URLs, alternate-language links and WebPage structured data.\n- `src/components/ui/ScrollControls.astro` provides the page scroll controls; its wrapper uses `role="group"` for its accessible label (fix merged in PR #66).
+- `src/layouts/BaseLayout.astro` supplies shared language-aware document metadata, canonical URLs, alternate-language links and WebPage structured data. 
+- `src/components/ui/ScrollControls.astro` provides the page scroll controls; its wrapper uses `role="group"` for its accessible label (fix merged in PR #66).
 
 ## Quality and release policy
 
