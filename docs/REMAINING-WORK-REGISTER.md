@@ -1,6 +1,6 @@
 # EduBooks — Current work register
 
-**Updated:** 2026-12-05  
+**Updated:** 2026-12-06  
 **Publication model:** Free website-only educational library with an on-page PDF.js reader, page-listening controls where supported, and direct full-PDF downloads.
 
 ## Published collection
@@ -21,6 +21,15 @@
 - [x] Pass localized title and description metadata from each book edition into the shared layout.
 - [ ] Verify canonical URLs, hreflang alternates, sitemap URLs and all PDF paths on the deployed site for each supported host.
 - [ ] Review search snippets and structured data after search-engine recrawl.
+
+## Performance and accessibility follow-up
+
+- [x] Fix the scroll-controls wrapper's accessible name by assigning `role="group"`; retain accessible names on the two scroll buttons (merged in PR #66).
+- [ ] Investigate the latest reported PageSpeed CLS value of 0.14 (target: 0.10 or lower).
+- [ ] Capture the affected elements and individual layout-shift contributions from PageSpeed diagnostics for the exact tested URL and device profile.
+- [ ] Reproduce the shift locally or in a browser trace before selecting a fix; do not assume the cause is images, fonts, reader controls or delayed scripts without evidence.
+- [ ] Re-run PageSpeed on the same URL/profile after the fix and record the resulting CLS and test date.
+- [ ] Re-run accessibility checks after deployment and confirm the deployed scroll-controls markup includes `role="group"`.
 
 ## Documentation and rights governance
 
