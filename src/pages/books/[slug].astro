@@ -34,7 +34,7 @@ if (defaultEdition) alternates.push({
   href: new URL(import.meta.env.BASE_URL + 'books/' + defaultEdition.slug + '/', Astro.site).href
 });
 ---
-<BaseLayout title={book.title + ' — Free PDF Book | EduBooks'} description={book.description} keywords={[book.title, book.titleFr, book.titleEs, ...(book.subjects ?? []), category?.nameEn ?? '', book.language, 'free PDF', 'language learning workbook'].filter(Boolean).join(', ')} robots={book.status === 'published' ? undefined : 'noindex,follow'} alternates={alternates}>
+<BaseLayout language={book.language === 'multilingual' ? 'en' : book.language} title={book.title + ' — Free PDF Book | EduBooks'} titleFr={book.titleFr + ' — Livre PDF gratuit | EduBooks'} titleEs={book.titleEs + ' — Libro PDF gratis | EduBooks'} description={book.description} descriptionFr={book.descriptionFr} descriptionEs={book.descriptionEs} keywords={[book.title, book.titleFr, book.titleEs, ...(book.subjects ?? []), category?.nameEn ?? '', book.language, 'free PDF', 'language learning workbook'].filter(Boolean).join(', ')} robots={book.status === 'published' ? undefined : 'noindex,follow'} alternates={alternates}>
   <section class="page-hero">
     <div class="container">
       <a href={import.meta.env.BASE_URL + 'books/'} class="back-link" data-en="← All books" data-fr="← Tous les livres" data-es="← Todos los libros">← All books</a>

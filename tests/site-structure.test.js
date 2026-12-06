@@ -273,3 +273,49 @@ test('root-hosted deployments reuse the canonical GitHub Pages PDF assets', () =
   assert.ok(detail.includes("base === '/' ? 'https://gpldroid.github.io/edubooks/' : base"));
   assert.ok(detail.includes('pdfAssetBase + book.downloadPdf'));
 });
+
+
+test('sitemap URLs use the configured Astro origin and project base path', () => {
+  const sitemap = read('src/pages/sitemap.xml.ts');
+  assert.ok(sitemap.includes('new URL(import.meta.env.BASE_URL, import.meta.env.SITE'));
+  assert.ok(!sitemap.includes("const siteOrigin = 'https://gpldroid.github.io'"));
+});
+
+test('shared layout emits language-aware metadata and updates it when the visitor changes language', () => {
+  const layout = read('src/layouts/BaseLayout.astro');
+  for (const token of [
+    '<html lang={language}',
+    'og:locale',
+    '\"inLanguage\":language',
+    'data-default-language={language}',
+    'data-title-fr={titleFr}',
+    'data-title-es={titleEs}',
+    "document.documentElement.lang=lang",
+    "meta[property=\"og:locale\"]",
+    "schema.inLanguage=lang"
+  ]) assert.ok(layout.includes(token), 'Missing localized metadata behavior: ' + token);
+  const bookRoute = read('src/pages/books/[slug].astro');
+  for (const token of ['language={book.language ===', 'titleFr={book.titleFr', 'titleEs={book.titleEs', 'descriptionFr={book.descriptionFr', 'descriptionEs={book.descriptionEs']) {
+    assert.ok(bookRoute.includes(token), 'Missing edition metadata prop: ' + token);
+  }
+});
+
+test('editorial governance tracks each current edition and provides reusable records for future editions', () => {
+  const register = read('docs/EDITORIAL-REVIEW-REGISTER.md');
+  const template = read('docs/templates/EDITION-REVIEW-RECORD.md');
+  const rights = read('docs/RIGHTS-AND-LICENSE-REGISTER.md');
+  for (const edition of [
+    'language-foundations-en', 'language-foundations-fr', 'language-foundations-es',
+    'essential-vocabulary-en', 'essential-vocabulary-fr', 'essential-vocabulary-es',
+    'english-starter-a1-en', 'english-starter-a1-fr', 'english-starter-a1-es'
+  ]) {
+    assert.ok(register.includes(edition), 'Missing edition from review register: ' + edition);
+    assert.ok(existsSync(resolve(root, 'docs/editorial/reviews/' + edition + '.md')), 'Missing review record: ' + edition);
+  }
+  for (const gate of ['Editorial and language', 'Pedagogical', 'Rights and attribution', 'PDF and production', 'Accessibility', 'Release and live verification']) {
+    assert.ok(register.includes(gate), 'Missing review gate: ' + gate);
+    assert.ok(template.includes(gate.split(' and ')[0]) || template.includes(gate.split(' ')[0]));
+  }
+  assert.ok(rights.includes('must not be silently extended to English Starter A1'));
+  assert.ok(read('docs/EDITORIAL-RELEASE-CHECKLIST.md').includes('every language edition'));
+});
