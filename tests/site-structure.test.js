@@ -319,3 +319,9 @@ test('editorial governance tracks each current edition and provides reusable rec
   assert.ok(rights.includes('must not be silently extended to English Starter A1'));
   assert.ok(read('docs/EDITORIAL-RELEASE-CHECKLIST.md').includes('every language edition'));
 });
+
+test('scroll controls use a semantic group for their accessible label', () => {
+  const controls = read('src/components/ui/ScrollControls.astro');
+  assert.ok(controls.includes('role="group"'));
+  assert.ok(controls.includes('aria-label="Page scrolling"'));
+});
